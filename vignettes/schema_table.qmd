@@ -17,5 +17,9 @@ use("nemo", "nemo_schema_reactable")
 ```{r}
 #| label: reactable
 
-nemo_schema_reactable("tool1", pkg = "nemo")
+nemo_schema_reactable(
+  c("tool1", "nextflow"),
+  pkg = "nemo",
+  tool_colours = c(nextflow = "#24b064")
+)
 ```

@@ -19,7 +19,7 @@ use("nemo", "nemo_uml")
 
 # hand it over directly to knitr for rendering, cat somehow doesn't work any more
 knitr::asis_output(nemo_uml(
-  classes = c("Config", "Tool", "Tool1", "Workflow", "Workflow1"),
+  classes = c("Config", "Tool", "Tool1", "Nextflow", "Workflow", "Workflow1"),
   pkg = "nemo"
 ))
 ```
