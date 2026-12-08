@@ -5,6 +5,9 @@ channels:
   - conda-forge
 dependencies:
   - r-nemo
+  # deps added since the last published r-nemo; drop once it ships them
+  - r-jsonlite
+  - r-xml2
   - r-quarto
   - quarto
   - bump-my-version
