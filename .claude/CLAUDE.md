@@ -39,6 +39,35 @@ the full pattern: schema config, file discovery, raw parsing, and tidy output.
 `Tool1$tidy_table7()` is the fan-out example (one file → `table7main` +
 `table7dp`, declared under `outputs:`).
 
+`Nextflow` (`R/Nextflow.R`) is nemo's one real tool: generic Nextflow
+`pipeline_info/` reports (execution report HTML → `trace` + `summary` + `run`
+fan-out, `params_*.json`, `software_versions.yml` or
+`nf_core_<pipeline>_software_mqc_versions.yml` from oncoanalyser 3.0.0).
+Gotchas:
+
+- The report's data is a JavaScript assignment (`window.data = {...};`), not
+  JSON: Nextflow writes `\'`, which JSON rejects. `nf_exec_report_data()` drops
+  the backslash of any non-JSON escape (JavaScript semantics) before parsing.
+- `run` is scraped from the report's rendered summary section (not
+  `window.data`) by `nf_exec_report_header()`: only that HTML slice (not the 3
+  MB of inline JS) is parsed with xml2, fields found by XPath on the
+  `<dt>`/`<dd>` pairs, alert class and progress-bar titles of Nextflow's
+  `ReportTemplate.html` (xml2 decodes the entities Nextflow's `escapeHtml4`
+  writes, incl. non-ASCII); regex only inside values (CPU-hours, version).
+  Optional template fields (manifest, repository, container, Wave/Fusion,
+  failed-run error) are NA when absent. Report dates have no zone (head-node
+  local time), kept as zone-less ISO 8601.
+- `software_versions.yml` is read with scalar handlers kept as text (version
+  `2.10` would otherwise become `2.1`); `null` versions become `NA`.
+- Run-scoped: `refine_files()` blanks the prefix → `nextflow_<table>[_N]`.
+- Built for subclassing (e.g. a tidywigits `Oncoanalyser`): `initialize()` takes
+  `name`/`pkg`, so the subclass brings its own schema and inherits the parse
+  helpers.
+- Fixtures (`inst/extdata/nextflow/oa_*`) are slimmed, scrubbed oncoanalyser
+  runs: report JS/CSS libraries stripped, trace cut to a few tasks.
+  `oa_wgts_v3.0.0` comes from the public nf-core AWS megatest bucket. Rebuild
+  with `tidywigits/nogit/oa_pipeline_info/_scripts/build_nextflow_fixtures.py`.
+
 ## ftypes (`schema.yaml` → `parse_by_ftype`)
 
 Built-in ftypes handled by `Tool$parse_by_ftype()`:
@@ -66,7 +95,7 @@ Extension points a `Tool` subclass may override in `private`:
   `_2`/`_3`. Receives
   `parser/bname/size/lastmodified/path/pattern/prefix/tool_parser`; default is a
   no-op. `Linx`/`Purple`/`Sage` in tidywigits and `DragenTool`/`DragenBcl`/
-  `DragenTso`/`Interop` in tidydragen override it.
+  `DragenTso`/`Interop` in tidydragen and nemo's own `Nextflow` override it.
 
 ## Critical gotchas
 
@@ -94,22 +123,22 @@ Extension points a `Tool` subclass may override in `private`:
 
 ## Key API (`R/`)
 
-| Function                                         | File           | Purpose                                                                             |
-| ---------------------------------------------    | -------------- | ---------------------------------------------------------------------------------   |
-| `nemo_write(d, fpfix, format, dbconn, dbtab)`    | `write.R`      | Dispatches to correct writer by format                                              |
-| `nemo_osfx(fpfix, format)`                       | `write.R`      | Constructs output path with right extension                                         |
-| `nemo_out_formats()`                             | `write.R`      | Returns valid format strings: `parquet`, `db`, `tsv`, `csv`, `rds`                  |
-| `nemo_metadata(files, pkgs, ...)`                | `metadata.R`   | Assembles run-level metadata as a single-row tibble written to `metadata.parquet`   |
-| `nemo_schema_reactable(tools, pkg, ...)`         | `schema_vis.R` | Interactive reactable schema explorer                                               |
-| `nemo_schemavis_data(tools, pkg)`                | `schema_vis.R` | Per-table schema tibble (+ output rows, `parent`); internal, not exported           |
-| `nemo_gha_mermaid(wf_dir, workflows, ...)`       | `gha.R`        | Builds Mermaid CI/CD flowchart from a `.github/workflows` dir                       |
-| `nemo_uml(classes, output_dir, pkg)`             | `uml.R`        | Generates PlantUML SVG from R6 class names                                          |
-| `nemo_enframe(x)`                                | `utils.R`      | Named list of tibbles → `name`/`data` tibble; used for 1-file → N-table fan-out     |
-| `nemoverse_wf_dispatch(wf)`                      | `utils.R`      | Workflow name (`wigits`/`dragen`/`workflow1`) → workflow class                      |
-| `read_parquet_grep(odir, lf, pattern, first)`    | `utils.R`      | Read the one parquet in `lf` matching `pattern` (used in `@testexamples`)           |
-| `wf_s3sync_patterns(workflow, include, exclude)` | `aws_s3.R`     | Include/exclude tibble for `aws s3 sync`, built from schema `glob` fields           |
-| `schema_glob_check(pkg, fixture_dir)`            | `aws_s3.R`     | Fixture files a `pattern` matches but no `glob` covers (0 rows = consistent)        |
-| `s3sync(src, dest, pats, workflow, dryrun)`      | `aws_s3.R`     | `aws s3 sync` wrapper; `workflow` pulls patterns from `wf_s3sync_patterns()`        |
+| Function                                         | File           | Purpose                                                                           |
+| ---------------------------------------------    | -------------- | --------------------------------------------------------------------------------- |
+| `nemo_write(d, fpfix, format, dbconn, dbtab)`    | `write.R`      | Dispatches to correct writer by format                                            |
+| `nemo_osfx(fpfix, format)`                       | `write.R`      | Constructs output path with right extension                                       |
+| `nemo_out_formats()`                             | `write.R`      | Returns valid format strings: `parquet`, `db`, `tsv`, `csv`, `rds`                |
+| `nemo_metadata(files, pkgs, ...)`                | `metadata.R`   | Assembles run-level metadata as a single-row tibble written to `metadata.parquet` |
+| `nemo_schema_reactable(tools, pkg, ...)`         | `schema_vis.R` | Interactive reactable schema explorer                                             |
+| `nemo_schemavis_data(tools, pkg)`                | `schema_vis.R` | Per-table schema tibble (+ output rows, `parent`); internal, not exported         |
+| `nemo_gha_mermaid(wf_dir, workflows, ...)`       | `gha.R`        | Builds Mermaid CI/CD flowchart from a `.github/workflows` dir                     |
+| `nemo_uml(classes, output_dir, pkg)`             | `uml.R`        | Generates PlantUML SVG from R6 class names                                        |
+| `nemo_enframe(x)`                                | `utils.R`      | Named list of tibbles → `name`/`data` tibble; used for 1-file → N-table fan-out   |
+| `nemoverse_wf_dispatch(wf)`                      | `utils.R`      | Workflow name (`wigits`/`dragen`/`workflow1`) → workflow class                    |
+| `read_parquet_grep(odir, lf, pattern, first)`    | `utils.R`      | Read the one parquet in `lf` matching `pattern` (used in `@testexamples`)         |
+| `wf_s3sync_patterns(workflow, include, exclude)` | `aws_s3.R`     | Include/exclude tibble for `aws s3 sync`, built from schema `glob` fields         |
+| `schema_glob_check(pkg, fixture_dir)`            | `aws_s3.R`     | Fixture files a `pattern` matches but no `glob` covers (0 rows = consistent)      |
+| `s3sync(src, dest, pats, workflow, dryrun)`      | `aws_s3.R`     | `aws s3 sync` wrapper; `workflow` pulls patterns from `wf_s3sync_patterns()`      |
 
 ## CLI (`R/cli.R`, `inst/cli/nemo.R`)
 

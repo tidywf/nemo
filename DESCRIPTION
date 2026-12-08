@@ -22,6 +22,7 @@ Imports:
     dplyr,
     fs,
     glue,
+    jsonlite,
     knitr,
     log4r,
     purrr,
@@ -32,6 +33,7 @@ Imports:
     tidyr,
     tools,
     ulid,
+    xml2,
     yaml
 Suggests:
     here,

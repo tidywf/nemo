@@ -1,0 +1,457 @@
+# Nextflow run reports, as written to an nf-core pipeline's `pipeline_info/`
+# directory. Generic across Nextflow pipelines; pipeline-specific extras belong
+# in a child-package subclass of `Nextflow`.
+tables:
+  report:
+    description: >-
+      Nextflow execution report (`-with-report`). The HTML embeds the run's data
+      as a `window.data = {"trace": [...], "summary": [...]};` JavaScript
+      assignment, read here instead of the human-formatted execution trace text
+      file: it carries every trace field, with raw numbers.
+    pattern: "^execution[-_]report.*\\.html$"
+    glob: ["*execution-report*.html", "*execution_report*.html"]
+    ftype: 'html'
+    outputs:
+      trace:
+        description: 'Execution trace: one row per task attempt (script and env dropped).'
+        columns:
+          - tidy: 'task_id'
+            type: 'int'
+            description: 'task ID'
+            versions: ['latest']
+          - tidy: 'hash'
+            type: 'char'
+            description: 'task hash (work directory prefix)'
+            versions: ['latest']
+          - tidy: 'native_id'
+            type: 'char'
+            description: 'task ID given by the executor'
+            versions: ['latest']
+          - tidy: 'name'
+            type: 'char'
+            description: 'task name: process plus tag in parentheses'
+            versions: ['latest']
+          - tidy: 'process'
+            type: 'char'
+            description: 'fully qualified process name'
+            versions: ['latest']
+          - tidy: 'tag'
+            type: 'char'
+            description: 'task tag (often a sample ID)'
+            versions: ['latest']
+          - tidy: 'module'
+            type: 'char'
+            description: 'environment module used to run the task'
+            versions: ['latest']
+          - tidy: 'container'
+            type: 'char'
+            description: 'container image used to run the task'
+            versions: ['latest']
+          - tidy: 'status'
+            type: 'char'
+            description: 'task status (COMPLETED, FAILED, ABORTED, CACHED)'
+            versions: ['latest']
+          - tidy: 'exit'
+            type: 'int'
+            description: 'task exit status'
+            versions: ['latest']
+          - tidy: 'attempt'
+            type: 'int'
+            description: 'task attempt number'
+            versions: ['latest']
+          - tidy: 'error_action'
+            type: 'char'
+            description: 'error strategy applied on failure (e.g. RETRY, IGNORE)'
+            versions: ['latest']
+          - tidy: 'cpus'
+            type: 'int'
+            description: 'CPUs requested'
+            versions: ['latest']
+          - tidy: 'memory'
+            type: 'float'
+            description: 'memory requested (bytes)'
+            versions: ['latest']
+          - tidy: 'disk'
+            type: 'float'
+            description: 'disk space requested (bytes)'
+            versions: ['latest']
+          - tidy: 'time'
+            type: 'float'
+            description: 'time limit requested (ms)'
+            versions: ['latest']
+          - tidy: 'queue'
+            type: 'char'
+            description: 'executor queue'
+            versions: ['latest']
+          - tidy: 'hostname'
+            type: 'char'
+            description: 'host the task ran on'
+            versions: ['latest']
+          - tidy: 'cpu_model'
+            type: 'char'
+            description: 'CPU model of the host'
+            versions: ['latest']
+          - tidy: 'scratch'
+            type: 'char'
+            description: 'scratch directory setting'
+            versions: ['latest']
+          - tidy: 'workdir'
+            type: 'char'
+            description: 'task work directory'
+            versions: ['latest']
+          - tidy: 'submit'
+            type: 'char'
+            description: 'task submission time (ISO 8601, UTC)'
+            versions: ['latest']
+          - tidy: 'start'
+            type: 'char'
+            description: 'task start time (ISO 8601, UTC)'
+            versions: ['latest']
+          - tidy: 'complete'
+            type: 'char'
+            description: 'task completion time (ISO 8601, UTC)'
+            versions: ['latest']
+          - tidy: 'duration'
+            type: 'float'
+            description: 'time from submission to completion (ms)'
+            versions: ['latest']
+          - tidy: 'realtime'
+            type: 'float'
+            description: 'task execution time (ms)'
+            versions: ['latest']
+          - tidy: 'pct_cpu'
+            type: 'float'
+            description: 'CPU usage (percent of one CPU, so can exceed 100)'
+            versions: ['latest']
+          - tidy: 'pct_mem'
+            type: 'float'
+            description: 'memory usage (percent of host memory)'
+            versions: ['latest']
+          - tidy: 'rss'
+            type: 'float'
+            description: 'resident set size at the end of the task (bytes)'
+            versions: ['latest']
+          - tidy: 'vmem'
+            type: 'float'
+            description: 'virtual memory size at the end of the task (bytes)'
+            versions: ['latest']
+          - tidy: 'peak_rss'
+            type: 'float'
+            description: 'peak resident set size (bytes)'
+            versions: ['latest']
+          - tidy: 'peak_vmem'
+            type: 'float'
+            description: 'peak virtual memory size (bytes)'
+            versions: ['latest']
+          - tidy: 'rchar'
+            type: 'float'
+            description: 'characters read (bytes)'
+            versions: ['latest']
+          - tidy: 'wchar'
+            type: 'float'
+            description: 'characters written (bytes)'
+            versions: ['latest']
+          - tidy: 'syscr'
+            type: 'float'
+            description: 'read system calls'
+            versions: ['latest']
+          - tidy: 'syscw'
+            type: 'float'
+            description: 'write system calls'
+            versions: ['latest']
+          - tidy: 'read_bytes'
+            type: 'float'
+            description: 'bytes read from storage'
+            versions: ['latest']
+          - tidy: 'write_bytes'
+            type: 'float'
+            description: 'bytes written to storage'
+            versions: ['latest']
+          - tidy: 'vol_ctxt'
+            type: 'float'
+            description: 'voluntary context switches'
+            versions: ['latest']
+          - tidy: 'inv_ctxt'
+            type: 'float'
+            description: 'involuntary context switches'
+            versions: ['latest']
+      summary:
+        description: >-
+          Per-process resource summary from the report: one row per process and
+          metric, with the distribution across that process's tasks and the
+          task at each quantile.
+        columns:
+          - tidy: 'process'
+            type: 'char'
+            description: 'process name (last component of the qualified name)'
+            versions: ['latest']
+          - tidy: 'metric'
+            type: 'char'
+            description: >-
+              metric: cpu (percent), mem/vmem (bytes), time (ms), reads/writes
+              (bytes), cpu_usage/mem_usage/time_usage (percent of requested)
+            versions: ['latest']
+          - tidy: 'mean'
+            type: 'float'
+            description: 'mean'
+            versions: ['latest']
+          - tidy: 'min'
+            type: 'float'
+            description: 'minimum'
+            versions: ['latest']
+          - tidy: 'q1'
+            type: 'float'
+            description: 'first quartile'
+            versions: ['latest']
+          - tidy: 'q2'
+            type: 'float'
+            description: 'median'
+            versions: ['latest']
+          - tidy: 'q3'
+            type: 'float'
+            description: 'third quartile'
+            versions: ['latest']
+          - tidy: 'max'
+            type: 'float'
+            description: 'maximum'
+            versions: ['latest']
+          - tidy: 'min_label'
+            type: 'char'
+            description: 'task at the minimum'
+            versions: ['latest']
+          - tidy: 'q1_label'
+            type: 'char'
+            description: 'task at the first quartile'
+            versions: ['latest']
+          - tidy: 'q2_label'
+            type: 'char'
+            description: 'task at the median'
+            versions: ['latest']
+          - tidy: 'q3_label'
+            type: 'char'
+            description: 'task at the third quartile'
+            versions: ['latest']
+          - tidy: 'max_label'
+            type: 'char'
+            description: 'task at the maximum'
+            versions: ['latest']
+      run:
+        description: >-
+          Run summary from the top of the report (rendered HTML, not data): one
+          row per run with status, run times, task counts, CPU-hours, command
+          line, directories, manifest fields and Nextflow version. Fields the
+          report only shows on some runs are NA when absent.
+        columns:
+          - tidy: 'run_name'
+            type: 'char'
+            description: 'run name (random adjective_scientist unless -name was given)'
+            versions: ['latest']
+          - tidy: 'session_id'
+            type: 'char'
+            description: 'workflow session ID (UUID)'
+            versions: ['latest']
+          - tidy: 'success'
+            type: 'char'
+            description: 'true if the workflow completed successfully, else false'
+            versions: ['latest']
+          - tidy: 'resumed'
+            type: 'char'
+            description: 'true if the run was resumed (-resume), else false'
+            versions: ['latest']
+          - tidy: 'exit_status'
+            type: 'int'
+            description: 'exit status of the task that failed the run (failed runs only)'
+            versions: ['latest']
+          - tidy: 'error_report'
+            type: 'char'
+            description: 'full error message (failed runs only)'
+            versions: ['latest']
+          - tidy: 'start'
+            type: 'char'
+            description: 'run start, ISO 8601 in the head node''s local time (no zone given)'
+            versions: ['latest']
+          - tidy: 'complete'
+            type: 'char'
+            description: 'run completion, ISO 8601 in the head node''s local time (no zone given)'
+            versions: ['latest']
+          - tidy: 'duration'
+            type: 'float'
+            description: 'run wall time (ms)'
+            versions: ['latest']
+          - tidy: 'tasks_succeeded'
+            type: 'int'
+            description: 'tasks that succeeded'
+            versions: ['latest']
+          - tidy: 'tasks_cached'
+            type: 'int'
+            description: 'tasks reused from cache (resumed runs)'
+            versions: ['latest']
+          - tidy: 'tasks_ignored'
+            type: 'int'
+            description: 'tasks that failed and were ignored (errorStrategy ignore)'
+            versions: ['latest']
+          - tidy: 'tasks_failed'
+            type: 'int'
+            description: 'tasks that failed and were not retried successfully'
+            versions: ['latest']
+          - tidy: 'task_retries'
+            type: 'int'
+            description: 'task retries (Nextflow versions that report them, else NA)'
+            versions: ['latest']
+          - tidy: 'cpu_hours'
+            type: 'float'
+            description: 'CPU-hours used by all tasks (NA when the report shows only a few seconds)'
+            versions: ['latest']
+          - tidy: 'cpu_hours_failed_pct'
+            type: 'float'
+            description: 'percent of CPU-hours spent on failed tasks (NA when none)'
+            versions: ['latest']
+          - tidy: 'command'
+            type: 'char'
+            description: 'Nextflow command line'
+            versions: ['latest']
+          - tidy: 'launch_dir'
+            type: 'char'
+            description: 'launch directory'
+            versions: ['latest']
+          - tidy: 'work_dir'
+            type: 'char'
+            description: 'work directory'
+            versions: ['latest']
+          - tidy: 'project_dir'
+            type: 'char'
+            description: 'project (pipeline source) directory'
+            versions: ['latest']
+          - tidy: 'script_name'
+            type: 'char'
+            description: 'main script name'
+            versions: ['latest']
+          - tidy: 'script_id'
+            type: 'char'
+            description: 'main script ID (hash)'
+            versions: ['latest']
+          - tidy: 'workflow_name'
+            type: 'char'
+            description: 'manifest name, e.g. nf-core/oncoanalyser'
+            versions: ['latest']
+          - tidy: 'workflow_version'
+            type: 'char'
+            description: 'manifest version'
+            versions: ['latest']
+          - tidy: 'workflow_description'
+            type: 'char'
+            description: 'manifest description'
+            versions: ['latest']
+          - tidy: 'workflow_author'
+            type: 'char'
+            description: 'manifest author'
+            versions: ['latest']
+          - tidy: 'workflow_homepage'
+            type: 'char'
+            description: 'manifest home page'
+            versions: ['latest']
+          - tidy: 'workflow_doi'
+            type: 'char'
+            description: 'manifest DOI'
+            versions: ['latest']
+          - tidy: 'repository'
+            type: 'char'
+            description: 'pipeline repository (remote pipelines only)'
+            versions: ['latest']
+          - tidy: 'revision'
+            type: 'char'
+            description: 'pipeline revision: branch or tag (remote pipelines only)'
+            versions: ['latest']
+          - tidy: 'commit_id'
+            type: 'char'
+            description: 'pipeline commit hash (remote pipelines only)'
+            versions: ['latest']
+          - tidy: 'profile'
+            type: 'char'
+            description: 'configuration profile(s)'
+            versions: ['latest']
+          - tidy: 'container'
+            type: 'char'
+            description: 'workflow container(s)'
+            versions: ['latest']
+          - tidy: 'container_engine'
+            type: 'char'
+            description: 'container engine, e.g. docker'
+            versions: ['latest']
+          - tidy: 'wave_enabled'
+            type: 'char'
+            description: 'true if Wave was enabled (only reported when it was)'
+            versions: ['latest']
+          - tidy: 'fusion_enabled'
+            type: 'char'
+            description: 'true if Fusion was enabled (only reported with Wave)'
+            versions: ['latest']
+          - tidy: 'fusion_version'
+            type: 'char'
+            description: 'Fusion version'
+            versions: ['latest']
+          - tidy: 'nextflow_version'
+            type: 'char'
+            description: 'Nextflow version, e.g. 25.10.2'
+            versions: ['latest']
+          - tidy: 'nextflow_build'
+            type: 'char'
+            description: 'Nextflow build number'
+            versions: ['latest']
+          - tidy: 'nextflow_timestamp'
+            type: 'char'
+            description: 'Nextflow build timestamp'
+            versions: ['latest']
+  params:
+    description: >-
+      Pipeline parameters (nf-core `params_<timestamp>.json`), one row per
+      parameter. Nested objects are flattened to dotted paths; the key set varies
+      across pipeline versions, so it stays long.
+    pattern: "^params_.*\\.json$"
+    glob: ["*params_*.json"]
+    ftype: 'json'
+    columns:
+      - raw: 'param'
+        tidy: 'param'
+        type: 'char'
+        description: 'parameter name (dotted path for nested objects)'
+        versions: ['latest']
+      - raw: 'value'
+        tidy: 'value'
+        type: 'char'
+        description: 'value as text: JSON literal for numbers and booleans, JSON for arrays, NA for null'
+        versions: ['latest']
+      - raw: 'type'
+        tidy: 'type'
+        type: 'char'
+        description: 'JSON type of the value (string, number, boolean, array, null)'
+        versions: ['latest']
+  versions:
+    description: >-
+      Software versions collated by nf-core (`software_versions.yml`, or
+      `nf_core_<pipeline>_software_mqc_versions.yml` in newer templates, e.g.
+      oncoanalyser >= 3.0.0): one row per process and tool. Versions are kept
+      as text (so `2.10` stays `2.10`).
+    pattern: "^(software_versions|nf_core_.+_software_mqc_versions)\\.ya?ml$"
+    glob:
+      - "*software_versions.yml"
+      - "*software_versions.yaml"
+      - "*_software_mqc_versions.yml"
+      - "*_software_mqc_versions.yaml"
+    ftype: 'yaml'
+    columns:
+      - raw: 'process'
+        tidy: 'process'
+        type: 'char'
+        description: 'process name (Workflow for the pipeline and Nextflow versions)'
+        versions: ['latest']
+      - raw: 'tool'
+        tidy: 'tool'
+        type: 'char'
+        description: 'tool name'
+        versions: ['latest']
+      - raw: 'version'
+        tidy: 'version'
+        type: 'char'
+        description: 'tool version (NA when reported as null)'
+        versions: ['latest']

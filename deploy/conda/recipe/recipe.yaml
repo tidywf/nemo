@@ -22,6 +22,7 @@ requirements:
     - r-dplyr
     - r-fs
     - r-glue
+    - r-jsonlite
     - r-knitr
     - r-log4r
     - r-purrr
@@ -31,6 +32,7 @@ requirements:
     - r-tibble
     - r-tidyr
     - r-ulid
+    - r-xml2
     - r-yaml
   run:
     - r-base
@@ -40,6 +42,7 @@ requirements:
     - r-dplyr
     - r-fs
     - r-glue
+    - r-jsonlite
     - r-knitr
     - r-log4r
     - r-purrr
@@ -49,6 +52,7 @@ requirements:
     - r-tibble
     - r-tidyr
     - r-ulid
+    - r-xml2
     - r-yaml
 
 tests:

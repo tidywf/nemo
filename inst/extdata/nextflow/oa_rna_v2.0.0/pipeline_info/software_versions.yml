@@ -1,0 +1,13 @@
+CUPPA:
+  cuppa: 2.3.2
+GATK4_MARKDUPLICATES:
+  gatk4: 4.6.1.0
+ISOFOX:
+  isofox: 1.7.1
+SAMTOOLS_SORT:
+  samtools: 1.21
+STAR_ALIGN:
+  star: 2.7.3a
+Workflow:
+    nf-core/oncoanalyser: v2.0.0
+    Nextflow: 24.10.2
