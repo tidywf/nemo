@@ -16,6 +16,7 @@
 <url><loc>https://tidywf.github.io/nemo/authors.html</loc></url>
 <url><loc>https://tidywf.github.io/nemo/index.html</loc></url>
 <url><loc>https://tidywf.github.io/nemo/reference/Config.html</loc></url>
+<url><loc>https://tidywf.github.io/nemo/reference/Nextflow.html</loc></url>
 <url><loc>https://tidywf.github.io/nemo/reference/Tool.html</loc></url>
 <url><loc>https://tidywf.github.io/nemo/reference/Tool1.html</loc></url>
 <url><loc>https://tidywf.github.io/nemo/reference/Workflow.html</loc></url>
@@ -62,6 +63,9 @@
 <url><loc>https://tidywf.github.io/nemo/reference/nemo_uml.html</loc></url>
 <url><loc>https://tidywf.github.io/nemo/reference/nemo_write.html</loc></url>
 <url><loc>https://tidywf.github.io/nemo/reference/nemoverse_wf_dispatch.html</loc></url>
+<url><loc>https://tidywf.github.io/nemo/reference/nf_exec_report_data.html</loc></url>
+<url><loc>https://tidywf.github.io/nemo/reference/nf_exec_report_header.html</loc></url>
+<url><loc>https://tidywf.github.io/nemo/reference/nf_flatten_json.html</loc></url>
 <url><loc>https://tidywf.github.io/nemo/reference/parse_file.html</loc></url>
 <url><loc>https://tidywf.github.io/nemo/reference/parse_file_keyvalue.html</loc></url>
 <url><loc>https://tidywf.github.io/nemo/reference/parse_file_nohead.html</loc></url>
