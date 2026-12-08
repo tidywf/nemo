@@ -4,7 +4,7 @@ channels:
   - tidywf
   - conda-forge
 dependencies:
-  - r-nemo ==0.2.3 # bump
+  - r-nemo ==0.2.4 # bump
   - r-pkgdown
   - r-quarto
   - quarto
