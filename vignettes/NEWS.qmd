@@ -22,7 +22,12 @@ child1 <- system.file(
 #| label: child-news
 ```
 
-## dev
+## v0.2.3 (2026-12-08)
+
+- New `Nextflow` tool for a pipeline's `pipeline_info/` (nf-core layout):
+  `nextflow_trace`, `nextflow_summary` and `nextflow_run` from the execution
+  report, `nextflow_params` and `nextflow_versions`.
+- `jsonlite` and `xml2` added to dependencies.
 
 ## v0.2.2 (2026-11-09)
 

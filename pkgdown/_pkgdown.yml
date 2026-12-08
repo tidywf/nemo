@@ -63,6 +63,9 @@ reference:
       - parse_file_nohead
       - file_hdr
       - schema_guess
+  - title: "Nextflow"
+    contents:
+      - Nextflow
   - title: "Example Classes"
     contents:
       - Tool1

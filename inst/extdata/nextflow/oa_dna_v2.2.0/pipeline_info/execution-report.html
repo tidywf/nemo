@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<!--
+  ~ Copyright 2013-2024, Seqera Labs
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Nextflow workflow report for run id [nice_hypatia]">
+  <meta name="author" content="Paolo Di Tommaso, Phil Ewels">
+  <link rel="icon" type="image/png" href="https://www.nextflow.io/img/favicon.png" />
+
+  <title>[nice_hypatia] Nextflow Workflow Report</title>
+
+  <style type="text/css">
+/* stripped for nemo test fixture */
+  </style>
+
+</head>
+<body>
+  <nav id="nf-report-navbar" class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+    <a class="navbar-brand" href="#">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAMAAAC6V+0/AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAB7FBMVEUNwJ0AAAAPv54Nv50MwJ0Nv5wFvpQMwJwMv5wNvp4Mv50Ov50Mx6QMv5sNv50Nv50Nv50Nv50Nv50Nv50Nv50Nv50Nv50Nv50NwJ0NwJ0NwJ0NwJ0NwJ0NwJ0NwJ0NwJ0Nv50NwJ4NwJ0NwJ0Nv50Nv50Nv50Nv50Nv50NwJ0NwJ0Nv50Nv50Nv50Nv50Nv5wNv5wNv5wNv50Nv50Nv50NwJ0Mv5wNv5wNv50Nv50Mv5sNv5wNv5wNwJ0Mv50Ov50Nv50Nv5wNv5wNv5wMv5wNv50Nv50Nv50Nv5wMv5wNv50Nv50Nv50Nv50Nv50Nv50Nv50Nv50Nv50Nv50Nv50Nv50Nv50NwJ0NwJ0Nv50Nv50Nv50Nv50Nv50Nv50Nv50NwJ0NwJ0Nv50Nv50Nv50Nv50Nv50Nv50Nv50Nv50Nv50Nv50Nv50Mvp0NwJ0NwJ0Nv50Nv50Nv50Nv50Nv5wMv50Nv50Nv50Nv50NwJ0NwJ0NwJ0Mv5wMv5wNv5wNv5wNv50Nv50Nv50Nv50Nv50NwJ0Nv5wNv5wNv5wNwJ0Nv50Nv50Nv5wNv5wMvpwOv50Nv50Nv5wMv5wMv5wMv5wNv5wNv5wNv5wNv50Nv5wMv5wMv5wNv50Nv50Nv50Nv50Nv50NwJ0Nv53///+WIoI3AAAAoXRSTlMAAAAAAAAAAAAAAAAAAOrNjzwHCUSX0t/rmCYvpO/y0kEBUNzD5P7cOkrm/OG3DCd548IYI9HbbiIKAT7X/nQBisoyTfATIOY8BqT1P1MBW/1rgfdGJZSbnU5XlYgZHoCHiUdQjYL7cn4DmfhSAUHq1N04MoCMxCsGHWnazR8m1dVjGgW2++VGUPrYq91PAQJY4vGoMQE3r/OiTAsNUafg6wFDNJsAAAABYktHRKPH2u8aAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH5woMCBkCvO6/DwAAAUhJREFUGNNN0VVTQzEQBeCENDRQoMXdpbgVd/fi7pTi7u7u7rr8UjZzGSAPyck3k9lNQuy0OnsHQpVhwRydnF1cCQC4uXuouDRi6enlDeAjEcDXj6AS/4BAufMhQcEhuOpDCWfqsHCMEZFRJDomNg5jvIGxhEQMSckpqYTytPQMgMwsdXYOWm4eERTrclV+AYC2sEgPUFwiGJVIRWkZQHmFMQJAVynbkMhJVTV81dQC1NUz+oOUNTQ2Nbe0Ore1d/zDzq7uHlOvztz3h1bWxn6AgUE8bvpFNjQMMFI/ioXMY0JBjWp8AmDSUDQFEDzNhETCZ7TY9ay6cg6X+QWBtLi0vIKb1TXB1zcwbG5t75DdlT2M+wdEcHJoh/Ho+ER5utOzc7wJu7i8Up4Op+ubWxtZlPK7+4dHiXVTT88vwlb5Dg1/fXv/+PwGXMpvnWFgSmMAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjMtMTAtMTFUMTU6NDc6MzQrMDA6MDDRqLNIAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDIzLTA5LTA1VDIyOjAzOjAyKzAwOjAwHTnoCQAAAABJRU5ErkJggg==">
+      Nextflow Report
+    </a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item"><a class="nav-link" href="#">Summary</a></li>
+        <li class="nav-item"><a class="nav-link" href="#resources">Resources</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tasks">Tasks</a></li>
+      </ul>
+      <span class="navbar-text">
+        [nice_hypatia]
+      </span>
+    </div>
+  </nav>
+
+  <div class="jumbotron mb-0">
+    <div class="container">
+
+      <h1 class="display-3">Nextflow workflow report</h1>
+      <h2 class="text-muted mb-4"><samp>[nice_hypatia]</samp> </h2>
+
+      
+          <div class="alert alert-success mb-4">
+              Workflow execution completed successfully!
+          </div>
+      
+
+      <dl>
+        <dt>Run times</dt>
+        <dd>
+          <span id="workflow_start">22-Apr-2026 07:10:40</span> - <span id="workflow_complete">22-Apr-2026 11:33:02</span>
+          (<span id="completed_fromnow"></span>duration: <strong>4h 22m 21s</strong>)
+        </dd>
+
+        <dl>
+          <div class="progress" style="height: 1.6rem; margin: 1.2rem auto; border-radius: 0.20rem;">
+            <div style="width: 100.0%" class="progress-bar bg-success" data-toggle="tooltip" data-placement="top" title="34 tasks succeeded"><span class="text-truncate">&nbsp; 34 succeeded &nbsp;</span></div>
+            <div style="width: 0.0%" class="progress-bar bg-secondary" data-toggle="tooltip" data-placement="top" title="0 tasks were cached"><span class="text-truncate">&nbsp; 0 cached &nbsp;</span></div>
+            <div style="width: 0.0%" class="progress-bar bg-warning" data-toggle="tooltip" data-placement="top" title="0 tasks failed and were ignored"><span class="text-truncate">&nbsp; 0 ignored &nbsp;</span></div>
+            <div style="width: 0.0%" class="progress-bar bg-danger" data-toggle="tooltip" data-placement="top" title="0 tasks failed"><span class="text-truncate">&nbsp; 0 failed (0 retries) &nbsp;</span></div>
+          </div>
+        </dl>
+
+        <dt>Nextflow command</dt>
+        <dd><pre class="nfcommand"><code>/usr/local/bin/nextflow-minimal-launcher -c defaultNextflow.config -c userNextflow.config -c cesNextflow.config run main.nf -params-file input.json -resume -with-weblog 'http://127.0.0.1:8181'</code></pre></dd>
+      </dl>
+
+      <dl class="row small">
+        <dt class="col-sm-3">CPU-Hours</dt>
+        <dd class="col-sm-9"><samp>154.6</samp></dd>
+
+        <dt class="col-sm-3">Launch directory</dt>
+        <dd class="col-sm-9"><samp>/ces/scheduler/run/00000000-0000-0000-0000-000000000001/data</samp></dd>
+
+        <dt class="col-sm-3">Work directory</dt>
+        <dd class="col-sm-9"><samp>/ces/scheduler/run/00000000-0000-0000-0000-000000000001/data/work</samp></dd>
+
+        <dt class="col-sm-3">Project directory</dt>
+        <dd class="col-sm-9"><samp>/ces/scheduler/run/00000000-0000-0000-0000-000000000001/data</samp></dd>
+
+        
+          <dt class="col-sm-3">Script name</dt>
+          <dd class="col-sm-9"><samp>main.nf</samp></dd>
+        
+
+        
+          <dt class="col-sm-3">Script ID</dt>
+          <dd class="col-sm-9"><code>579338a0b0693e872a03f50738516b03</code></dd>
+        
+
+        <dt class="col-sm-3">Workflow session</dt>
+        <dd class="col-sm-9"><code>00000000-0000-0000-0000-000000000002</code></dd>
+
+        
+
+        <dt class="col-sm-3">Workflow profile</dt>
+        <dd class="col-sm-9">standard</dd>
+
+        
+        <dt class="col-sm-3">Workflow container</dt>
+        <dd class="col-sm-9"><samp>public.ecr.aws/lts/ubuntu:22.04_stable</samp></dd>
+
+        <dt class="col-sm-3">Container engine</dt>
+        <dd class="col-sm-9"><samp>docker</samp></dd>
+        
+
+        
+
+        <dt class="col-sm-3">Nextflow version</dt>
+        <dd class="col-sm-9">version 25.10.2, build 10555 (28-11-2025 19:24 UTC)</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2 id="resources" style="padding-top: 80px;">Resource Usage</h2>
+    <p>These plots give an overview of the distribution of resource usage for each process.</p>
+
+    <h4>CPU</h4>
+    <ul class="nav nav-tabs" id="cpuplot_tabs" role="tablist">
+      <li class="nav-item">
+        <a class="nav-link active" id="cpuplot_tablink" data-toggle="tab" href="#cpuplot_tabpanel" role="tab" aria-controls="pctcpuplot_tabpanel" aria-expanded="false">
+          Raw Usage
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="pctcpuplot_tablink" data-toggle="tab" href="#pctcpuplot_tabpanel" role="tab" aria-controls="cpuplot_tabpanel" aria-expanded="true">
+          % Allocated
+        </a>
+      </li>
+    </ul>
+    <div class="tab-content" id="cpuplot_tabcontent">
+      <div class="tab-pane fade show active" id="cpuplot_tabpanel" role="tabpanel">
+        <div id="cpuplot"></div>
+      </div>
+      <div class="tab-pane fade" id="pctcpuplot_tabpanel" role="tabpanel">
+        <div id="pctcpuplot"></div>
+      </div>
+
+    </div>
+
+    <h4>Memory</h4>
+    <ul class="nav nav-tabs" id="memplot_tabs" role="tablist">
+      <li class="nav-item">
+        <a class="nav-link active" id="memplotlot_tablink" data-toggle="tab" href="#memplotlot_tabpanel" role="tab" aria-controls="memplotlot_tabpanel" aria-expanded="false">
+          Physical (RAM)
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="vmemplot_tablink" data-toggle="tab" href="#vmemplot_tabpanel" role="tab" aria-controls="vmemplot_tabpanel" aria-expanded="true">
+          Virtual (RAM + Disk swap)
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="pctmemplot_tablink" data-toggle="tab" href="#pctmemplot_tabpanel" role="tab" aria-controls="pctmemplot_tabpanel" aria-expanded="true">
+          % RAM Allocated
+        </a>
+      </li>
+    </ul>
+    <div class="tab-content" id="memplot_tabcontent">
+      <div class="tab-pane fade show active" id="memplotlot_tabpanel" role="tabpanel">
+        <div id="memplot"></div>
+      </div>
+      <div class="tab-pane fade" id="pctmemplot_tabpanel" role="tabpanel">
+        <div id="pctmemplot"></div>
+      </div>
+      <div class="tab-pane fade" id="vmemplot_tabpanel" role="tabpanel">
+        <div id="vmemplot"></div>
+      </div>
+    </div>
+
+    <h4 id="timeplot_header">Job Duration</h4>
+    <ul class="nav nav-tabs" id="timeplot_tabs" role="tablist">
+      <li class="nav-item">
+        <a class="nav-link active" id="timeplot_tablink" data-toggle="tab" href="#timeplot_tabpanel" role="tab" aria-controls="timeplot_tabpanel" aria-expanded="false">
+          Raw Usage
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="pcttimeplot_tablink" data-toggle="tab" href="#pcttimeplot_tabpanel" role="tab" aria-controls="pcttimeplot_tabpanel" aria-expanded="true">
+          % Allocated
+        </a>
+      </li>
+    </ul>
+    <div class="tab-content" id="timeplot_tabcontent">
+      <div class="tab-pane fade show active" id="timeplot_tabpanel" role="tabpanel">
+        <div id="timeplot"></div>
+      </div>
+      <div class="tab-pane fade" id="pcttimeplot_tabpanel" role="tabpanel">
+        <div id="pcttimeplot"></div>
+      </div>
+    </div>
+
+    <h4 id="readwriteplot_header">I/O</h4>
+    <ul class="nav nav-tabs" id="readwriteplot_tabs" role="tablist">
+      <li class="nav-item">
+        <a class="nav-link active" id="readplot_tablink" data-toggle="tab" href="#readplot_tabpanel" role="tab" aria-controls="readplot_tabpanel" aria-expanded="true">
+          Read
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="writeplot_tablink" data-toggle="tab" href="#writeplot_tabpanel" role="tab" aria-controls="writeplot_tabpanel" aria-expanded="false">
+          Write
+        </a>
+      </li>
+    </ul>
+    <div class="tab-content" id="readwriteplot_tabcontent">
+      <div class="tab-pane fade show active" id="readplot_tabpanel" role="tabpanel">
+        <div id="readplot"></div>
+      </div>
+      <div class="tab-pane fade" id="writeplot_tabpanel" role="tabpanel">
+        <div id="writeplot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="table-container">
+      <h2 id="tasks" style="padding-top: 80px;">Tasks</h2>
+      <p>This table shows information about each task in the workflow. Use the search box on the right
+        to filter rows for specific values. Clicking headers will sort the table by that value and
+        scrolling side to side will reveal more columns.</p>
+      <form class="form-inline" id="nf-form-humanreadable">
+        <label class="mr-sm-2" for="nf-table-humanreadable">Values shown as:</label>
+        <select class="custom-select mb-2 mr-sm-2 mb-sm-0" id="nf-table-humanreadable">
+          <option value="true">Human readable</option>
+          <option value="false">Raw values</option>
+        </select>
+      </form>
+    </div>
+    <div class="container-fluid">
+      <table class="table small table-striped" id="tasks_table"></table>
+    </div>
+
+    <div id="no-table-container">
+      (tasks table omitted because the dataset is too big)
+    </div>
+  </div>
+
+  <footer>
+    <div class="container-fluid">
+      Generated by <a href="https://www.nextflow.io" target="_blank">Nextflow</a>, version 25.10.2
+    </div>
+  </footer>
+
+  <script type="text/javascript">
+/* stripped for nemo test fixture */
+  window.data = { "trace":[
+{"task_id":"1","hash":"fd\/1e7f5e","native_id":"tes-dbea38fc26424a5eb78a0c0bbe5a1903-nfcore-oncoanalyser-wgt","process":"OA:WGTS:REDUX_PROCESSING:REDUX","module":"-","container":"quay.io\/biocontainers\/hmftools-redux:1.2--hdfd78af_0","tag":"s1__s2_s1","name":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s1)","status":"COMPLETED","exit":"0","submit":"1776841906821","start":"1776841930639","complete":"1776849706907","duration":"7800086","realtime":"6722000","%cpu":"886.8","%mem":"10.2","rss":"15114682368","vmem":"73590722560","peak_rss":"15609417728","peak_vmem":"73842278400","rchar":"589807863489","wchar":"345704618147","syscr":"86696136","syscw":"6641173","read_bytes":"600806625280","write_bytes":"345713516544","attempt":"1","workdir":"\/work\/fd\/1e7f5e0000","script":"\n    redux \\\n        -Xmx65283502899 \\\n         \\\n        -sample s1 \\\n        -form_consensus \\\n         \\\n        -input_bam s1_tumor.bam \\\n        -output_bam .\/s1.redux.bam \\\n        -ref_genome GRCh38_full_analysis_set_plus_decoy_hla.fa \\\n        -ref_genome_version 38 \\\n        -ref_genome_msi","scratch":"\/scratch","queue":"-","cpus":"16","memory":"68719476736","disk":"-","time":"28800000","env":"PYTHONNOUSERSITE=1\nR_PROFILE_USER=\/.Rprofile\nR_ENVIRON_USER=\/.Renviron\nJULIA_DEPOT_PATH=\/usr\/local\/share\/julia\nPATH=$PAT","error_action":"-","vol_ctxt":"1346145","inv_ctxt":"46129","hostname":"-","cpu_model":"Intel(R) Xeon(R) Platinum 8223CL CPU @ 3.00GHz"},{"task_id":"3","hash":"c3\/daa4d6","native_id":"tes-95797ebb420c47b3ab9a1c3b85e6ebfd-nfcore-oncoanalyser-wgt","process":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS","module":"-","container":"quay.io\/biocontainers\/hmftools-bam-tools:1.4.2--hdfd78af_0","tag":"s1__s2_s2","name":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)","status":"COMPLETED","exit":"0","submit":"1776844443168","start":"1776844466728","complete":"1776845018775","duration":"575607","realtime":"545000","%cpu":"792.6","%mem":"1.6","rss":"2332446720","vmem":"30305783808","peak_rss":"2332446720","peak_vmem":"30363774976","rchar":"48585003388","wchar":"834881","syscr":"10320365","syscw":"3534","read_bytes":"23275906048","write_bytes":"598016","attempt":"1","workdir":"\/work\/c3\/daa4d60000","script":"\n    mkdir -p s1__s2_s2_bamtools\/\n\n    bamtools \\\n        -Xmx25769803776 \\\n        com.hartwig.hmftools.bamtools.metrics.BamMetrics \\\n         \\\n        -sample s2 \\\n        -bam_file s2.redux.bam \\\n        -ref_genome GRCh38_full_analysis_set_plus_decoy_hla.fa \\\n        -ref_genome_version 38 \\\n  ","scratch":"\/scratch","queue":"-","cpus":"8","memory":"34359738368","disk":"-","time":"28800000","env":"PYTHONNOUSERSITE=1\nR_PROFILE_USER=\/.Rprofile\nR_ENVIRON_USER=\/.Renviron\nJULIA_DEPOT_PATH=\/usr\/local\/share\/julia\nPATH=$PAT","error_action":"-","vol_ctxt":"17","inv_ctxt":"0","hostname":"-","cpu_model":"Intel(R) Xeon(R) Platinum 8223CL CPU @ 3.00GHz"},{"task_id":"4","hash":"da\/37d601","native_id":"tes-f29c8291ada741d6a74c876e4a7c1ec6-nfcore-oncoanalyser-wgt","process":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND","module":"-","container":"quay.io\/nf-core\/gridss:2.13.2--1","tag":"s1__s2","name":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","status":"COMPLETED","exit":"0","submit":"1776849707371","start":"1776849794913","complete":"1776855419986","duration":"5712615","realtime":"5620000","%cpu":"191.6","%mem":"8.3","rss":"12421562368","vmem":"16733085696","peak_rss":"12421705728","peak_vmem":"16758534144","rchar":"475191751333","wchar":"109513262211","syscr":"33289606","syscw":"21266655","read_bytes":"11145717248","write_bytes":"15408508928","attempt":"1","workdir":"\/work\/da\/37d6010000","script":"\n    # Symlink indices next to assembly FASTA\n    ln -sf $(find -L 2.13.2 -regex \'.*\\.\\(amb\\|ann\\|pac\\|gridsscache\\|sa\\|bwt\\|img\\|alt\\)\') .\/\n\n    virusbreakend \\\n         \\\n        --gridssargs \"--jvmheap 65283502899\" \\\n        --threads 16 \\\n        --db virusbreakend\/ \\\n        --output s1.virusbr","scratch":"\/scratch","queue":"-","cpus":"16","memory":"68719476736","disk":"-","time":"28800000","env":"PYTHONNOUSERSITE=1\nR_PROFILE_USER=\/.Rprofile\nR_ENVIRON_USER=\/.Renviron\nJULIA_DEPOT_PATH=\/usr\/local\/share\/julia\nPATH=$PAT","error_action":"-","vol_ctxt":"2126497","inv_ctxt":"1605214","hostname":"-","cpu_model":"Intel(R) Xeon(R) Platinum 8223CL CPU @ 3.00GHz"},{"task_id":"5","hash":"1c\/305e1f","native_id":"tes-a5c08ed7b33f448ca3ad768afae687f1-nfcore-oncoanalyser-wgt","process":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP","module":"-","container":"quay.io\/biocontainers\/hmftools-teal:1.3.5--hdfd78af_0","tag":"s1__s2","name":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","status":"COMPLETED","exit":"0","submit":"1776849708665","start":"1776849730944","complete":"1776855091964","duration":"5383299","realtime":"5363000","%cpu":"188.9","%mem":"3.2","rss":"4806983680","vmem":"38212509696","peak_rss":"4812369920","peak_vmem":"38212509696","rchar":"268115955039","wchar":"104560677","syscr":"55951354","syscw":"12010","read_bytes":"160080806400","write_bytes":"103571456","attempt":"1","workdir":"\/work\/1c\/305e1f0000","script":"\n    teal \\\n        -Xmx32641751450 \\\n        com.hartwig.hmftools.teal.TealPipelineTelbamApp \\\n         \\\n        -reference s2 \\\n        -reference_bam s2.redux.bam \\\n        -tumor s1 \\\n        -tumor_bam s1.redux.bam \\\n        -ref_genome_version 38 \\\n        -threads 8 \\\n        -output_dir tea","scratch":"\/scratch","queue":"-","cpus":"8","memory":"34359738368","disk":"-","time":"28800000","env":"PYTHONNOUSERSITE=1\nR_PROFILE_USER=\/.Rprofile\nR_ENVIRON_USER=\/.Renviron\nJULIA_DEPOT_PATH=\/usr\/local\/share\/julia\nPATH=$PAT","error_action":"-","vol_ctxt":"34","inv_ctxt":"0","hostname":"-","cpu_model":"Intel(R) Xeon(R) Platinum 8223CL CPU @ 3.00GHz"},{"task_id":"6","hash":"f4\/9878fd","native_id":"tes-6cb61f5ccfdf48a389e5e66e20ca17fb-nfcore-oncoanalyser-wgt","process":"OA:WGTS:COBALT_PROFILING:COBALT","module":"-","container":"quay.io\/biocontainers\/hmftools-cobalt:2.1--hdfd78af_1","tag":"s1__s2","name":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","status":"COMPLETED","exit":"0","submit":"1776849713500","start":"1776849754919","complete":"1776853787903","duration":"4074403","realtime":"4032000","%cpu":"240.8","%mem":"10.4","rss":"7667924992","vmem":"35532537856","peak_rss":"10239000576","peak_vmem":"35834802176","rchar":"211269703900","wchar":"61163645","syscr":"46025652","syscw":"120514","read_bytes":"55684776448","write_bytes":"61181952","attempt":"1","workdir":"\/work\/f4\/9878fd0000","script":"\n    cobalt \\\n        -Xmx25769803776 \\\n         \\\n        -tumor s1 \\\n        -tumor_bam s1.redux.bam \\\n         \\\n        -reference s2 \\\n        -reference_bam s2.redux.bam \\\n        -gc_profile GC_profile.1000bp.38.cnp \\\n         \\\n         \\\n        -log_level DEBUG \\\n        -threads 8 \\\n     ","scratch":"\/scratch","queue":"-","cpus":"8","memory":"34359738368","disk":"-","time":"28800000","env":"PYTHONNOUSERSITE=1\nR_PROFILE_USER=\/.Rprofile\nR_ENVIRON_USER=\/.Renviron\nJULIA_DEPOT_PATH=\/usr\/local\/share\/julia\nPATH=$PAT","error_action":"-","vol_ctxt":"700","inv_ctxt":"195","hostname":"-","cpu_model":"Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz"},{"task_id":"8","hash":"cb\/1ada79","native_id":"tes-b2d19cfc928945268ebc4e7b885f84d2-nfcore-oncoanalyser-wgt","process":"OA:WGTS:AMBER_PROFILING:AMBER","module":"-","container":"quay.io\/biocontainers\/hmftools-amber:4.2--hdfd78af_0","tag":"s1__s2","name":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","status":"COMPLETED","exit":"0","submit":"1776849711123","start":"1776849754912","complete":"1776853771904","duration":"4060781","realtime":"4018000","%cpu":"210.9","%mem":"12.0","rss":"8857407488","vmem":"30521643008","peak_rss":"8857677824","peak_vmem":"30579073024","rchar":"209151499391","wchar":"17605822","syscr":"45896073","syscw":"29426","read_bytes":"11492200960","write_bytes":"17633280","attempt":"1","workdir":"\/work\/cb\/1ada790000","script":"\n    amber \\\n        -Xmx25769803776 \\\n         \\\n        -tumor s1 \\\n        -tumor_bam s1.redux.bam \\\n        -reference s2 \\\n        -reference_bam s2.redux.bam \\\n        -ref_genome_version 38 \\\n         \\\n        -loci AmberGermlineSites.38.tsv.gz \\\n         \\\n        -log_level DEBUG \\\n       ","scratch":"\/scratch","queue":"-","cpus":"8","memory":"34359738368","disk":"-","time":"28800000","env":"PYTHONNOUSERSITE=1\nR_PROFILE_USER=\/.Rprofile\nR_ENVIRON_USER=\/.Renviron\nJULIA_DEPOT_PATH=\/usr\/local\/share\/julia\nPATH=$PAT","error_action":"-","vol_ctxt":"17","inv_ctxt":"0","hostname":"-","cpu_model":"Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz"}], "summary":[{"cpuUsage":{"mean":51.48,"min":47.53,"q1":49.5,"q2":51.48,"q3":53.45,"max":55.43,"minLabel":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","maxLabel":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s1)","q1Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","q2Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","q3Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)"},"process":"REDUX","mem":{"mean":14839478272,"min":14069538816,"q1":14454508544,"q2":14839478272,"q3":15224448000,"max":15609417728,"minLabel":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","maxLabel":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s1)","q1Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","q2Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","q3Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)"},"memUsage":{"mean":21.59,"min":20.47,"q1":21.03,"q2":21.59,"q3":22.15,"max":22.71,"minLabel":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","maxLabel":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s1)","q1Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","q2Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","q3Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)"},"timeUsage":{"mean":15.49,"min":7.64,"q1":11.56,"q2":15.49,"q3":19.41,"max":23.34,"minLabel":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","maxLabel":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s1)","q1Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","q2Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","q3Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)"},"vmem":{"mean":80773959680,"min":73842278400,"q1":77308119040,"q2":80773959680,"q3":84239800320,"max":87705640960,"minLabel":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s1)","maxLabel":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","q1Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s1)","q2Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s1)","q3Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s1)"},"reads":{"mean":386035284337.5,"min":182262705186,"q1":284148994761.75,"q2":386035284337.5,"q3":487921573913.25,"max":589807863489,"minLabel":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","maxLabel":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s1)","q1Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","q2Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","q3Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)"},"cpu":{"mean":823.65,"min":760.5,"q1":792.08,"q2":823.65,"q3":855.22,"max":886.8,"minLabel":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","maxLabel":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s1)","q1Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","q2Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","q3Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)"},"time":{"mean":4461000,"min":2200000,"q1":3330500,"q2":4461000,"q3":5591500,"max":6722000,"minLabel":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","maxLabel":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s1)","q1Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","q2Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","q3Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)"},"writes":{"mean":224409174907.5,"min":103113731668,"q1":163761453287.75,"q2":224409174907.5,"q3":285056896527.25,"max":345704618147,"minLabel":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","maxLabel":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s1)","q1Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","q2Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)","q3Label":"OA:WGTS:REDUX_PROCESSING:REDUX (s1__s2_s2)"}},{"cpuUsage":{"mean":70.49,"min":41.91,"q1":56.2,"q2":70.49,"q3":84.78,"max":99.08,"minLabel":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)","maxLabel":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)","q1Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)","q2Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)","q3Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)"},"process":"BAMTOOLS","mem":{"mean":2257106944,"min":2181767168,"q1":2219437056,"q2":2257106944,"q3":2294776832,"max":2332446720,"minLabel":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)","maxLabel":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)","q1Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)","q2Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)","q3Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)"},"memUsage":{"mean":6.57,"min":6.35,"q1":6.46,"q2":6.57,"q3":6.68,"max":6.79,"minLabel":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)","maxLabel":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)","q1Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)","q2Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)","q3Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)"},"timeUsage":{"mean":5.97,"min":1.89,"q1":3.93,"q2":5.97,"q3":8.01,"max":10.05,"minLabel":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)","maxLabel":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)","q1Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)","q2Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)","q3Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)"},"vmem":{"mean":30365739008,"min":30363774976,"q1":30364756992,"q2":30365739008,"q3":30366721024,"max":30367703040,"minLabel":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)","maxLabel":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)","q1Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)","q2Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)","q3Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)"},"reads":{"mean":106602421505.5,"min":48585003388,"q1":77593712446.75,"q2":106602421505.5,"q3":135611130564.25,"max":164619839623,"minLabel":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)","maxLabel":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)","q1Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)","q2Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)","q3Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)"},"cpu":{"mean":563.95,"min":335.3,"q1":449.63,"q2":563.95,"q3":678.28,"max":792.6,"minLabel":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)","maxLabel":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)","q1Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)","q2Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)","q3Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)"},"time":{"mean":1719000,"min":545000,"q1":1132000,"q2":1719000,"q3":2306000,"max":2893000,"minLabel":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)","maxLabel":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)","q1Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)","q2Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)","q3Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)"},"writes":{"mean":850793,"min":834881,"q1":842837,"q2":850793,"q3":858749,"max":866705,"minLabel":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)","maxLabel":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s1)","q1Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)","q2Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)","q3Label":"OA:WGTS:BAMTOOLS_METRICS:BAMTOOLS (s1__s2_s2)"}},{"cpuUsage":{"mean":26.36,"min":26.36,"q1":26.36,"q2":26.36,"q3":26.36,"max":26.36,"minLabel":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","maxLabel":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q1Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q2Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q3Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)"},"process":"AMBER","mem":{"mean":8857677824,"min":8857677824,"q1":8857677824,"q2":8857677824,"q3":8857677824,"max":8857677824,"minLabel":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","maxLabel":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q1Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q2Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q3Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)"},"memUsage":{"mean":25.78,"min":25.78,"q1":25.78,"q2":25.78,"q3":25.78,"max":25.78,"minLabel":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","maxLabel":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q1Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q2Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q3Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)"},"timeUsage":{"mean":13.95,"min":13.95,"q1":13.95,"q2":13.95,"q3":13.95,"max":13.95,"minLabel":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","maxLabel":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q1Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q2Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q3Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)"},"vmem":{"mean":30579073024,"min":30579073024,"q1":30579073024,"q2":30579073024,"q3":30579073024,"max":30579073024,"minLabel":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","maxLabel":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q1Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q2Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q3Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)"},"reads":{"mean":209151499391,"min":209151499391,"q1":209151499391,"q2":209151499391,"q3":209151499391,"max":209151499391,"minLabel":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","maxLabel":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q1Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q2Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q3Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)"},"cpu":{"mean":210.9,"min":210.9,"q1":210.9,"q2":210.9,"q3":210.9,"max":210.9,"minLabel":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","maxLabel":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q1Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q2Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q3Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)"},"time":{"mean":4018000,"min":4018000,"q1":4018000,"q2":4018000,"q3":4018000,"max":4018000,"minLabel":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","maxLabel":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q1Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q2Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q3Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)"},"writes":{"mean":17605822,"min":17605822,"q1":17605822,"q2":17605822,"q3":17605822,"max":17605822,"minLabel":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","maxLabel":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q1Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q2Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)","q3Label":"OA:WGTS:AMBER_PROFILING:AMBER (s1__s2)"}},{"cpuUsage":{"mean":30.1,"min":30.1,"q1":30.1,"q2":30.1,"q3":30.1,"max":30.1,"minLabel":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","maxLabel":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q1Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q2Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q3Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)"},"process":"COBALT","mem":{"mean":10239000576,"min":10239000576,"q1":10239000576,"q2":10239000576,"q3":10239000576,"max":10239000576,"minLabel":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","maxLabel":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q1Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q2Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q3Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)"},"memUsage":{"mean":29.8,"min":29.8,"q1":29.8,"q2":29.8,"q3":29.8,"max":29.8,"minLabel":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","maxLabel":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q1Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q2Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q3Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)"},"timeUsage":{"mean":14,"min":14,"q1":14,"q2":14,"q3":14,"max":14,"minLabel":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","maxLabel":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q1Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q2Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q3Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)"},"vmem":{"mean":35834802176,"min":35834802176,"q1":35834802176,"q2":35834802176,"q3":35834802176,"max":35834802176,"minLabel":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","maxLabel":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q1Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q2Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q3Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)"},"reads":{"mean":211269703900,"min":211269703900,"q1":211269703900,"q2":211269703900,"q3":211269703900,"max":211269703900,"minLabel":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","maxLabel":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q1Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q2Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q3Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)"},"cpu":{"mean":240.8,"min":240.8,"q1":240.8,"q2":240.8,"q3":240.8,"max":240.8,"minLabel":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","maxLabel":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q1Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q2Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q3Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)"},"time":{"mean":4032000,"min":4032000,"q1":4032000,"q2":4032000,"q3":4032000,"max":4032000,"minLabel":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","maxLabel":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q1Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q2Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q3Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)"},"writes":{"mean":61163645,"min":61163645,"q1":61163645,"q2":61163645,"q3":61163645,"max":61163645,"minLabel":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","maxLabel":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q1Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q2Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)","q3Label":"OA:WGTS:COBALT_PROFILING:COBALT (s1__s2)"}},{"cpuUsage":{"mean":23.61,"min":23.61,"q1":23.61,"q2":23.61,"q3":23.61,"max":23.61,"minLabel":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","maxLabel":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q1Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q2Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q3Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)"},"process":"TEAL_PREP","mem":{"mean":4812369920,"min":4812369920,"q1":4812369920,"q2":4812369920,"q3":4812369920,"max":4812369920,"minLabel":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","maxLabel":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q1Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q2Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q3Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)"},"memUsage":{"mean":14.01,"min":14.01,"q1":14.01,"q2":14.01,"q3":14.01,"max":14.01,"minLabel":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","maxLabel":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q1Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q2Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q3Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)"},"timeUsage":{"mean":18.62,"min":18.62,"q1":18.62,"q2":18.62,"q3":18.62,"max":18.62,"minLabel":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","maxLabel":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q1Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q2Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q3Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)"},"vmem":{"mean":38212509696,"min":38212509696,"q1":38212509696,"q2":38212509696,"q3":38212509696,"max":38212509696,"minLabel":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","maxLabel":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q1Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q2Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q3Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)"},"reads":{"mean":268115955039,"min":268115955039,"q1":268115955039,"q2":268115955039,"q3":268115955039,"max":268115955039,"minLabel":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","maxLabel":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q1Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q2Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q3Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)"},"cpu":{"mean":188.9,"min":188.9,"q1":188.9,"q2":188.9,"q3":188.9,"max":188.9,"minLabel":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","maxLabel":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q1Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q2Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q3Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)"},"time":{"mean":5363000,"min":5363000,"q1":5363000,"q2":5363000,"q3":5363000,"max":5363000,"minLabel":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","maxLabel":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q1Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q2Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q3Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)"},"writes":{"mean":104560677,"min":104560677,"q1":104560677,"q2":104560677,"q3":104560677,"max":104560677,"minLabel":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","maxLabel":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q1Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q2Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)","q3Label":"OA:WGTS:TEAL_CHARACTERISATION:TEAL_PREP (s1__s2)"}},{"cpuUsage":{"mean":11.98,"min":11.98,"q1":11.98,"q2":11.98,"q3":11.98,"max":11.98,"minLabel":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","maxLabel":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q1Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q2Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q3Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)"},"process":"VIRUSBREAKEND","mem":{"mean":12421705728,"min":12421705728,"q1":12421705728,"q2":12421705728,"q3":12421705728,"max":12421705728,"minLabel":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","maxLabel":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q1Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q2Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q3Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)"},"memUsage":{"mean":18.08,"min":18.08,"q1":18.08,"q2":18.08,"q3":18.08,"max":18.08,"minLabel":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","maxLabel":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q1Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q2Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q3Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)"},"timeUsage":{"mean":19.51,"min":19.51,"q1":19.51,"q2":19.51,"q3":19.51,"max":19.51,"minLabel":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","maxLabel":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q1Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q2Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q3Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)"},"vmem":{"mean":16758534144,"min":16758534144,"q1":16758534144,"q2":16758534144,"q3":16758534144,"max":16758534144,"minLabel":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","maxLabel":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q1Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q2Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q3Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)"},"reads":{"mean":475191751333,"min":475191751333,"q1":475191751333,"q2":475191751333,"q3":475191751333,"max":475191751333,"minLabel":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","maxLabel":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q1Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q2Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q3Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)"},"cpu":{"mean":191.6,"min":191.6,"q1":191.6,"q2":191.6,"q3":191.6,"max":191.6,"minLabel":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","maxLabel":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q1Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q2Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q3Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)"},"time":{"mean":5620000,"min":5620000,"q1":5620000,"q2":5620000,"q3":5620000,"max":5620000,"minLabel":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","maxLabel":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q1Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q2Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q3Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)"},"writes":{"mean":109513262211,"min":109513262211,"q1":109513262211,"q2":109513262211,"q3":109513262211,"max":109513262211,"minLabel":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","maxLabel":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q1Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q2Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)","q3Label":"OA:WGTS:VIRUSBREAKEND_CALLING:VIRUSBREAKEND (s1__s2)"}}] };
+  </script>
+
+</body>
+</html>
