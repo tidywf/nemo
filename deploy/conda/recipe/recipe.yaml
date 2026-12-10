@@ -1,6 +1,6 @@
 context:
   name: r-nemo
-  version: 0.2.4 # bump
+  version: 0.2.5 # bump
 
 package:
   name: ${{ name|lower }}
