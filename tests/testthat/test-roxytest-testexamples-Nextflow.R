@@ -2,7 +2,7 @@
 
 # File R/Nextflow.R: @testexamples
 
-test_that("Function Nextflow() @ L105", {
+test_that("Function Nextflow() @ L104", {
   
   cls <- Nextflow
   tool <- "nextflow"
@@ -51,9 +51,9 @@ test_that("Function Nextflow() @ L105", {
   expect_equal(rn$task_retries, 2L)
   expect_false(is.na(as.POSIXct(rn$start, format = "%Y-%m-%dT%H:%M:%S", tz = "UTC")))
   # params: flattened, long
-  expect_named(pr, c("input_id", "param", "value", "type"))
+  expect_named(pr, c("input_id", "param", "value"))
   expect_equal(pr$value[pr$param == "max_fastq_records"], "10000000")
-  expect_equal(pr$type[pr$param == "processes_include"], "null")
+  expect_true(is.na(pr$value[pr$param == "processes_include"]))
   expect_true("genomes.GRCh38_umccr.fasta" %in% pr$param)
   # versions: text, not numbers
   expect_named(sv, c("input_id", "process", "tool", "version"))
@@ -74,7 +74,6 @@ test_that("Function Nextflow() @ L105", {
   expect_equal(sv22$tool[sv22$process == "COBALT"], "cobalt_run")
   pr20 <- get_all("oa_rna_v2.0.0", "params")
   expect_equal(pr20$value[pr20$param == "processes_manual"], "false")
-  expect_equal(pr20$type[pr20$param == "processes_manual"], "boolean")
   expect_equal(nrow(get_all("oa_rna_v2.0.0", "trace")), 5)
   # oncoanalyser >= 3.0.0: timestamped report, nf_core_*_software_mqc_versions.yml
   sv30 <- get_all("oa_wgts_v3.0.0", "versions")

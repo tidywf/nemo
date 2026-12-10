@@ -13,7 +13,7 @@ tables:
     ftype: 'html'
     outputs:
       trace:
-        description: 'Execution trace: one row per task attempt (script and env dropped).'
+        description: 'Execution trace.'
         columns:
           - tidy: 'task_id'
             type: 'int'
@@ -177,9 +177,7 @@ tables:
             versions: ['latest']
       summary:
         description: >-
-          Per-process resource summary from the report: one row per process and
-          metric, with the distribution across that process's tasks and the
-          task at each quantile.
+          Per-process resource summary from the report.
         columns:
           - tidy: 'process'
             type: 'char'
@@ -237,10 +235,7 @@ tables:
             versions: ['latest']
       run:
         description: >-
-          Run summary from the top of the report (rendered HTML, not data): one
-          row per run with status, run times, task counts, CPU-hours, command
-          line, directories, manifest fields and Nextflow version. Fields the
-          report only shows on some runs are NA when absent.
+          Run summary from the top of the report (rendered HTML, not data).
         columns:
           - tidy: 'run_name'
             type: 'char'
@@ -404,9 +399,7 @@ tables:
             versions: ['latest']
   params:
     description: >-
-      Pipeline parameters (nf-core `params_<timestamp>.json`), one row per
-      parameter. Nested objects are flattened to dotted paths; the key set varies
-      across pipeline versions, so it stays long.
+      Pipeline parameters.
     pattern: "^params_.*\\.json$"
     glob: ["*params_*.json"]
     ftype: 'json'
@@ -421,17 +414,9 @@ tables:
         type: 'char'
         description: 'value as text: JSON literal for numbers and booleans, JSON for arrays, NA for null'
         versions: ['latest']
-      - raw: 'type'
-        tidy: 'type'
-        type: 'char'
-        description: 'JSON type of the value (string, number, boolean, array, null)'
-        versions: ['latest']
   versions:
     description: >-
-      Software versions collated by nf-core (`software_versions.yml`, or
-      `nf_core_<pipeline>_software_mqc_versions.yml` in newer templates, e.g.
-      oncoanalyser >= 3.0.0): one row per process and tool. Versions are kept
-      as text (so `2.10` stays `2.10`).
+      Software versions.
     pattern: "^(software_versions|nf_core_.+_software_mqc_versions)\\.ya?ml$"
     glob:
       - "*software_versions.yml"

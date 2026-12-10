@@ -160,7 +160,7 @@ Path to file.}
 }
 \subsection{Returns}{
 (\code{tibble()})\cr
-Tibble with columns \code{param}, \code{value} and \code{type}.
+Tibble with columns \code{param} and \code{value}.
 }
 }
 \if{html}{\out{<hr>}}
