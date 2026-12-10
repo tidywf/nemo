@@ -9,7 +9,8 @@ nemo_schema_reactable(tools, pkg = "nemo", ...)
 \arguments{
 \item{tools}{character vector of tool names.}
 
-\item{pkg}{package name that owns the tool configs. Defaults to \code{"nemo"}.}
+\item{pkg}{package(s) that own the tool configs: one name for all \code{tools}, or
+one per tool. Defaults to \code{"nemo"}.}
 
 \item{...}{additional arguments passed to \code{\link[=reactable_schema]{reactable_schema()}} (e.g.
 \code{tool_colours}) and on to \code{\link[reactable:reactable]{reactable::reactable()}}.}
@@ -24,5 +25,7 @@ Builds schema data for one or more tools and renders it as an interactive
 \examples{
 \dontrun{
 nemo_schema_reactable("tool1", pkg = "nemo")
+# tools from different packages
+nemo_schema_reactable(c("purple", "nextflow"), pkg = c("tidywigits", "nemo"))
 }
 }

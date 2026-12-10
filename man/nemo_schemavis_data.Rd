@@ -9,7 +9,8 @@ nemo_schemavis_data(tools, pkg = "nemo")
 \arguments{
 \item{tools}{character vector of tool names.}
 
-\item{pkg}{package name that owns the tool configs. Defaults to \code{"nemo"}.}
+\item{pkg}{package(s) that own the tool configs: one name for all \code{tools}, or
+one per tool. Defaults to \code{"nemo"}.}
 }
 \value{
 A tibble with one row per (tool, table) - plus one per declared
@@ -22,7 +23,6 @@ character vector), \code{n_cols} (columns in \code{latest}), \code{version_str} 
 }
 \description{
 Internal helper: builds the nested data frame expected by \code{\link[=reactable_schema]{reactable_schema()}}
-for one or more tools from a given package, read straight from each tool's
-\code{schema.yaml} tables.
+for one or more tools, read straight from each tool's \code{schema.yaml} tables.
 }
 \keyword{internal}

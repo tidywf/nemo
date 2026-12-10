@@ -25,6 +25,8 @@ child1 <- system.file(
 ## v0.2.5 (2026-12-10)
 
 - `nextflow_params`: `type` column (JSON type of the value) removed.
+- `nemo_schema_reactable()`: `pkg` can be one package per tool, so a child
+  package can show nemo's `nextflow` next to its own tools.
 
 ## v0.2.4 (2026-12-09)
 

@@ -31,3 +31,17 @@ test_that("schema tables number rows in display order", {
   ))$html
   expect_match(detail, "viewIndex + 1", fixed = TRUE)
 })
+
+test_that("nemo_schemavis_data takes one pkg per tool", {
+  tools <- c("tool1", "nextflow")
+  d <- nemo_schemavis_data(tools, pkg = c("nemo", "nemo"))
+  expect_equal(unique(d$tool), tools)
+  expect_equal(d, nemo_schemavis_data(tools, pkg = "nemo"))
+  # each tool is looked up in its own pkg: nextflow is not in stats
+  expect_error(nemo_schemavis_data(tools, pkg = c("nemo", "stats")))
+})
+
+test_that("nemo_schemavis_data errors on a wrong-length pkg", {
+  expect_error(nemo_schemavis_data("tool1", pkg = c("nemo", "nemo")), "must have length 1")
+  expect_error(nemo_schemavis_data(c("tool1", "nextflow"), pkg = character()), "must have length 1")
+})
