@@ -27,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">nemo</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.2.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.2.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -71,7 +71,7 @@
 
 
 
-      <small class="dont-index">Source: <a href="https://github.com/tidywf/nemo/blob/v0.2.4/vignettes/NEWS.qmd" class="external-link"><code>vignettes/NEWS.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/tidywf/nemo/blob/v0.2.5/vignettes/NEWS.qmd" class="external-link"><code>vignettes/NEWS.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -92,12 +92,19 @@ See any child package's NEWS.qmd for the exact wiring.
 The parent MUST define `repo` (the package's GitHub URL) before the child
 runs; the helpers below close over it. They build links to compares, PRs,
 issues, and users: pr(48), iss(11), vdiff("0.1.0", "0.0.3"), user("reisingerf").
---><section class="level2"><h2 id="v0-2-4-2026-12-09">v0.2.4 (2026-12-09)<a class="anchor" aria-label="anchor" href="#v0-2-4-2026-12-09"></a>
+--><section class="level2"><h2 id="v0-2-5-2026-12-10">v0.2.5 (2026-12-10)<a class="anchor" aria-label="anchor" href="#v0-2-5-2026-12-10"></a>
 </h2>
 <ul>
-<li>New <code>Nextflow</code> tool for a pipeline’s <code>pipeline_info/</code> (nf-core layout): <code>nextflow_trace</code>, <code>nextflow_summary</code> and <code>nextflow_run</code> from the execution report, <code>nextflow_params</code> and <code>nextflow_versions</code>.</li>
 <li>
-<code>jsonlite</code> and <code>xml2</code> added to dependencies.</li>
+<code>nextflow_params</code>: <code>type</code> column (JSON type of the value) removed (<a href="https://github.com/tidywf/nemo/pull/92" class="external-link">pr92</a>).</li>
+<li>
+<code><a href="../reference/nemo_schema_reactable.html">nemo_schema_reactable()</a></code>: <code>pkg</code> can be one package per tool, so a child package can show nemo’s <code>nextflow</code> next to its own tools (<a href="https://github.com/tidywf/nemo/pull/93" class="external-link">pr93</a>).</li>
+</ul></section><section class="level2"><h2 id="v0-2-4-2026-12-09">v0.2.4 (2026-12-09)<a class="anchor" aria-label="anchor" href="#v0-2-4-2026-12-09"></a>
+</h2>
+<ul>
+<li>New <code>Nextflow</code> tool for a pipeline’s <code>pipeline_info/</code> (nf-core layout): <code>nextflow_trace</code>, <code>nextflow_summary</code> and <code>nextflow_run</code> from the execution report, <code>nextflow_params</code> and <code>nextflow_versions</code> (<a href="https://github.com/tidywf/nemo/pull/91" class="external-link">pr91</a>).</li>
+<li>
+<code>jsonlite</code> and <code>xml2</code> added to dependencies (<a href="https://github.com/tidywf/nemo/pull/91" class="external-link">pr91</a>).</li>
 <li>Vignettes: <code>Nextflow</code> added to the UML diagram and the Schema Table.</li>
 </ul></section><section class="level2"><h2 id="v0-2-2-2026-11-09">v0.2.2 (2026-11-09)<a class="anchor" aria-label="anchor" href="#v0-2-2-2026-11-09"></a>
 </h2>
@@ -109,65 +116,66 @@ issues, and users: pr(48), iss(11), vdiff("0.1.0", "0.0.3"), user("reisingerf").
 <ul>
 <li>CLI: <code>--in_dir</code> renamed to <code>--input_dir</code>
 </li>
-<li>CLI: <code>sync</code> subcommand renamed to <code>s3sync</code>.</li>
-<li>CLI: <code>s3sync</code> gets repeatable <code>--include</code> and <code>--exclude</code> globs, added after the workflow’s own patterns.</li>
-<li>Rename <code>sync</code> functions and field: <code><a href="../reference/cli_nemo_s3sync.html">cli_nemo_s3sync()</a></code>, <code><a href="../reference/cli_s3sync_add_args.html">cli_s3sync_add_args()</a></code>, <code><a href="../reference/cli_s3sync_parse_args.html">cli_s3sync_parse_args()</a></code>, <code><a href="../reference/wf_s3sync_patterns.html">wf_s3sync_patterns()</a></code>, <code>Workflow$get_s3sync_patterns()</code>, <code>Workflow$s3sync_exclude</code>.</li>
+<li>CLI: <code>sync</code> subcommand renamed to <code>s3sync</code> (<a href="https://github.com/tidywf/nemo/pull/90" class="external-link">pr90</a>).</li>
+<li>CLI: <code>s3sync</code> gets repeatable <code>--include</code> and <code>--exclude</code> globs, added after the workflow’s own patterns (<a href="https://github.com/tidywf/nemo/pull/90" class="external-link">pr90</a>).</li>
+<li>Rename <code>sync</code> functions and field: <code><a href="../reference/cli_nemo_s3sync.html">cli_nemo_s3sync()</a></code>, <code><a href="../reference/cli_s3sync_add_args.html">cli_s3sync_add_args()</a></code>, <code><a href="../reference/cli_s3sync_parse_args.html">cli_s3sync_parse_args()</a></code>, <code><a href="../reference/wf_s3sync_patterns.html">wf_s3sync_patterns()</a></code>, <code>Workflow$get_s3sync_patterns()</code>, <code>Workflow$s3sync_exclude</code> (<a href="https://github.com/tidywf/nemo/pull/90" class="external-link">pr90</a>).</li>
 </ul></section><section class="level2"><h2 id="v0-2-0-2026-10-24">v0.2.0 (2026-10-24)<a class="anchor" aria-label="anchor" href="#v0-2-0-2026-10-24"></a>
 </h2>
+<p>Release PR: <a href="https://github.com/tidywf/nemo/pull/89" class="external-link">pr89</a>.</p>
 <section class="level3"><h3 id="new-features">New features<a class="anchor" aria-label="anchor" href="#new-features"></a>
 </h3>
 <ul>
-<li>Fan-outs (one file split into several output tables) declare their outputs under a new <code>outputs</code> key in <code>schema.yaml</code> (see <code>table7</code> in <code>inst/config/tools/tool1/schema.yaml</code>).</li>
+<li>Fan-outs (one file split into several output tables) declare their outputs under a new <code>outputs</code> key in <code>schema.yaml</code> (see <code>table7</code> in <code>inst/config/tools/tool1/schema.yaml</code>) (<a href="https://github.com/tidywf/nemo/pull/87" class="external-link">pr87</a>).</li>
 <li>
 <code><a href="../reference/nemoverse_wf_dispatch.html">nemoverse_wf_dispatch()</a></code> now includes <code>tidydragen</code> (see https://github.com/tidywf/tidydragen).</li>
-<li>CLI <code>tidy</code> gains <code>--dbhost</code>/<code>--dbport</code>, and its database writes run in a single transaction.</li>
+<li>CLI <code>tidy</code> gains <code>--dbhost</code>/<code>--dbport</code>, and its database writes run in a single transaction (<a href="https://github.com/tidywf/nemo/pull/85" class="external-link">pr85</a>).</li>
 <li>
-<code><a href="../reference/list_files_dir.html">list_files_dir()</a></code> follows symlinks and drops broken ones.</li>
+<code><a href="../reference/list_files_dir.html">list_files_dir()</a></code> follows symlinks and drops broken ones (<a href="https://github.com/tidywf/nemo/pull/85" class="external-link">pr85</a>).</li>
 <li>
-<code><a href="../reference/nemo_schema_reactable.html">nemo_schema_reactable()</a></code> rewritten: row details, searchable column names and descriptions, nicer version matrix, and its own CSS so it spans the full page width on any pkgdown site. <code><a href="../reference/nemo_schemavis_data.html">nemo_schemavis_data()</a></code> now returns one row per table with nested columns.</li>
+<code><a href="../reference/nemo_schema_reactable.html">nemo_schema_reactable()</a></code> rewritten: row details, searchable column names and descriptions, nicer version matrix, and its own CSS so it spans the full page width on any pkgdown site. <code><a href="../reference/nemo_schemavis_data.html">nemo_schemavis_data()</a></code> now returns one row per table with nested columns (<a href="https://github.com/tidywf/nemo/pull/86" class="external-link">pr86</a>).</li>
 <li>Schema-driven AWS S3 sync: each <code>schema.yaml</code> table can declare a <code>glob</code> of the files it needs, and the new <code><a href="../reference/s3sync.html">s3sync()</a></code> (exposed via <code>nemo.R sync</code>) pulls only those files for a workflow (<a href="https://github.com/tidywf/nemo/pull/77" class="external-link">pr77</a>-<a href="https://github.com/tidywf/nemo/pull/79" class="external-link">pr79</a>, <a href="https://github.com/tidywf/nemo/pull/83" class="external-link">pr83</a>). <code>wf_sync_patterns()</code> returns a workflow’s include/exclude patterns; <code><a href="../reference/schema_glob_check.html">schema_glob_check()</a></code> catches globs that drift from their table <code>pattern</code> (matched via <code><a href="../reference/glob_to_regex.html">glob_to_regex()</a></code>).</li>
-<li>New <code>Config</code> methods <code>get_outputs()</code>, <code>get_table_outputs()</code> and <code>get_output_shape()</code>. <code>get_schemas_raw()</code>/<code>get_schemas_tidy()</code>/ <code>get_schemas_both()</code> include output rows and gain a <code>parent</code> column (the file table of an output).</li>
+<li>New <code>Config</code> methods <code>get_outputs()</code>, <code>get_table_outputs()</code> and <code>get_output_shape()</code>. <code>get_schemas_raw()</code>/<code>get_schemas_tidy()</code>/ <code>get_schemas_both()</code> include output rows and gain a <code>parent</code> column (the file table of an output) (<a href="https://github.com/tidywf/nemo/pull/87" class="external-link">pr87</a>).</li>
 <li>
-<code>Tool</code> errors on construction when a <code>parse_*()</code>/<code>tidy_*()</code> method matches no schema table.</li>
+<code>Tool</code> errors on construction when a <code>parse_*()</code>/<code>tidy_*()</code> method matches no schema table (<a href="https://github.com/tidywf/nemo/pull/87" class="external-link">pr87</a>).</li>
 <li>
-<code><a href="../reference/read_parquet_grep.html">read_parquet_grep()</a></code> reads the one parquet file matching a pattern (for <code>@testexamples</code>).</li>
+<code><a href="../reference/read_parquet_grep.html">read_parquet_grep()</a></code> reads the one parquet file matching a pattern (for <code>@testexamples</code>) (<a href="https://github.com/tidywf/nemo/pull/82" class="external-link">pr82</a>).</li>
 </ul></section><section class="level3"><h3 id="performance">Performance<a class="anchor" aria-label="anchor" href="#performance"></a>
 </h3>
 <ul>
 <li>
-<code>Config</code> memoises schema lookups (<code>get_schema_raw()</code>/<code>get_schema_tidy()</code>/ <code>get_col_map()</code>), which <code>Tool</code> calls per file for renames and fan-out output checks.</li>
+<code>Config</code> memoises schema lookups (<code>get_schema_raw()</code>/<code>get_schema_tidy()</code>/ <code>get_col_map()</code>), which <code>Tool</code> calls per file for renames and fan-out output checks (<a href="https://github.com/tidywf/nemo/pull/87" class="external-link">pr87</a>).</li>
 <li>
 <code>run()</code> now parses, tidies, and writes one file at a time, so memory scales with a single file rather than the whole run (<a href="https://github.com/tidywf/nemo/pull/82" class="external-link">pr82</a>).</li>
 </ul></section><section class="level3"><h3 id="breaking-changes">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes"></a>
 </h3>
 <ul>
-<li>Output names may not clash with table names, and duplicate output paths now error instead of silently overwriting each other.</li>
+<li>Output names may not clash with table names, and duplicate output paths now error instead of silently overwriting each other (<a href="https://github.com/tidywf/nemo/pull/87" class="external-link">pr87</a>).</li>
 <li>
-<code>_2</code>/<code>_3</code> prefix numbering for repeated basenames is now ordered by path, so output names no longer depend on file listing order.</li>
+<code>_2</code>/<code>_3</code> prefix numbering for repeated basenames is now ordered by path, so output names no longer depend on file listing order (<a href="https://github.com/tidywf/nemo/pull/85" class="external-link">pr85</a>).</li>
 <li>
-<code>Config</code> validates required table/column keys on construction, listing every problem at once.</li>
+<code>Config</code> validates required table/column keys on construction, listing every problem at once (<a href="https://github.com/tidywf/nemo/pull/85" class="external-link">pr85</a>).</li>
 <li>Removed the <code>csv-nohead-long</code> ftype (<a href="https://github.com/tidywf/nemo/pull/80" class="external-link">pr80</a>).</li>
 <li>
-<code><a href="../reference/parse_file_keyvalue.html">parse_file_keyvalue()</a></code> now applies the schema column types instead of returning all-character columns (<a href="https://github.com/tidywf/nemo/pull/84" class="external-link">pr84</a>), and errors on duplicate keys.</li>
+<code><a href="../reference/parse_file_keyvalue.html">parse_file_keyvalue()</a></code> now applies the schema column types instead of returning all-character columns (<a href="https://github.com/tidywf/nemo/pull/84" class="external-link">pr84</a>), and errors on duplicate keys (<a href="https://github.com/tidywf/nemo/pull/85" class="external-link">pr85</a>).</li>
 <li>
 <code><a href="../reference/nemo_gha_mermaid.html">nemo_gha_mermaid()</a></code> redesigned: now takes the <code>.github/workflows</code> dir instead of <code>actions_url</code>/<code>deploy_yaml</code>.</li>
 </ul></section><section class="level3"><h3 id="bug-fixes">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes"></a>
 </h3>
 <ul>
-<li>Output prefixes no longer collide when one recursive tidy holds repeat runs of a sample and a parser matches two basenames reducing to the same prefix (e.g. WiGiTS <code>redux</code> vs plain <code>duplicate_freq</code> files); previously one output silently overwrote the other.</li>
+<li>Output prefixes no longer collide when one recursive tidy holds repeat runs of a sample and a parser matches two basenames reducing to the same prefix (e.g. WiGiTS <code>redux</code> vs plain <code>duplicate_freq</code> files); previously one output silently overwrote the other (<a href="https://github.com/tidywf/nemo/pull/87" class="external-link">pr87</a>).</li>
 <li>Tools with no sample prefix no longer get a leading <code>_</code> in output names.</li>
-<li>Parse/tidy errors name the tool parser and file they came from.</li>
+<li>Parse/tidy errors name the tool parser and file they came from (<a href="https://github.com/tidywf/nemo/pull/85" class="external-link">pr85</a>).</li>
 <li>
-<code>NEMO_LOG_LEVEL</code> is case-insensitive; an invalid value warns and falls back to <code>INFO</code> instead of breaking package load.</li>
+<code>NEMO_LOG_LEVEL</code> is case-insensitive; an invalid value warns and falls back to <code>INFO</code> instead of breaking package load (<a href="https://github.com/tidywf/nemo/pull/85" class="external-link">pr85</a>).</li>
 <li>
-<code><a href="../reference/dvc_download_file.html">dvc_download_file()</a></code> verifies the md5 and re-fetches corrupted local copies.</li>
+<code><a href="../reference/dvc_download_file.html">dvc_download_file()</a></code> verifies the md5 and re-fetches corrupted local copies (<a href="https://github.com/tidywf/nemo/pull/85" class="external-link">pr85</a>).</li>
 </ul></section><section class="level3"><h3 id="infrastructure">Infrastructure<a class="anchor" aria-label="anchor" href="#infrastructure"></a>
 </h3>
 <ul>
 <li>Release deploys (conda, Docker, pkgdown) trigger on <code>v*</code> tags only; conda lockfiles are published as release assets (<a href="https://github.com/tidywf/nemo/pull/76" class="external-link">pr76</a>).</li>
 </ul></section></section><section class="level2"><h2 id="v0-1-0-2026-07-28">v0.1.0 (2026-07-28)<a class="anchor" aria-label="anchor" href="#v0-1-0-2026-07-28"></a>
 </h2>
-<p>Major refactor.</p>
+<p>Major refactor (<a href="https://github.com/tidywf/nemo/pull/60" class="external-link">pr60</a>, <a href="https://github.com/tidywf/nemo/pull/75" class="external-link">pr75</a>).</p>
 <section class="level3"><h3 id="breaking-changes-1">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-1"></a>
 </h3>
 <p><strong>Unified schema format</strong> (<a href="https://github.com/tidywf/nemo/pull/48" class="external-link">pr48</a>)</p>
@@ -190,12 +198,12 @@ issues, and users: pr(48), iss(11), vdiff("0.1.0", "0.0.3"), user("reisingerf").
 <p><strong>CLI renames</strong></p>
 <ul>
 <li>
-<code>--out_dir</code> → <code>--output_dir</code>; <code>--pfix_include</code> → <code>--prefix_include</code>; output column <code>input_pfix</code> → <code>input_prefix</code>; <code>--prefix_include</code> is now opt-in (no longer added by default)</li>
+<code>--out_dir</code> → <code>--output_dir</code>; <code>--pfix_include</code> → <code>--prefix_include</code>; output column <code>input_pfix</code> → <code>input_prefix</code>; <code>--prefix_include</code> is now opt-in (no longer added by default) (<a href="https://github.com/tidywf/nemo/pull/57" class="external-link">pr57</a>)</li>
 </ul>
 <p><strong>Other</strong></p>
 <ul>
 <li>
-<code><a href="../reference/nemo_metadata.html">nemo_metadata()</a></code>: parameter <code>input_dir</code> =&gt; <code>input_dirs</code>; return value changed from a named list to a single-row tibble with list-columns</li>
+<code><a href="../reference/nemo_metadata.html">nemo_metadata()</a></code>: parameter <code>input_dir</code> =&gt; <code>input_dirs</code>; return value changed from a named list to a single-row tibble with list-columns (<a href="https://github.com/tidywf/nemo/pull/56" class="external-link">pr56</a>, <a href="https://github.com/tidywf/nemo/pull/62" class="external-link">pr62</a>)</li>
 <li>
 <code>RPostgres</code> dropped as a hard dependency - callers now supply <code>dbdrv</code> explicitly</li>
 <li>
@@ -203,21 +211,20 @@ issues, and users: pr(48), iss(11), vdiff("0.1.0", "0.0.3"), user("reisingerf").
 </ul></section><section class="level3"><h3 id="new-features-1">New features<a class="anchor" aria-label="anchor" href="#new-features-1"></a>
 </h3>
 <ul>
-<li>New assertion module: <code><a href="../reference/nemo_stop.html">nemo_stop()</a></code>, <code><a href="../reference/nemo_assert_scalar_chr.html">nemo_assert_scalar_chr()</a></code>, <code><a href="../reference/nemo_assert_chr.html">nemo_assert_chr()</a></code>, <code><a href="../reference/nemo_assert_not_null.html">nemo_assert_not_null()</a></code>, <code><a href="../reference/nemo_assert_out_fmt.html">nemo_assert_out_fmt()</a></code> replacing <code>assertthat</code> calls</li>
-<li>Schema scaffold helpers: <code><a href="../reference/config_prep_raw_schema.html">config_prep_raw_schema()</a></code>, <code><a href="../reference/config_prep_raw.html">config_prep_raw()</a></code>, <code><a href="../reference/config_prep_multi.html">config_prep_multi()</a></code>, <code><a href="../reference/config_prep_write.html">config_prep_write()</a></code> — bootstrap a <code>schema.yaml</code> from example raw files</li>
+<li>New assertion module: <code><a href="../reference/nemo_stop.html">nemo_stop()</a></code>, <code><a href="../reference/nemo_assert_scalar_chr.html">nemo_assert_scalar_chr()</a></code>, <code><a href="../reference/nemo_assert_chr.html">nemo_assert_chr()</a></code>, <code><a href="../reference/nemo_assert_not_null.html">nemo_assert_not_null()</a></code>, <code><a href="../reference/nemo_assert_out_fmt.html">nemo_assert_out_fmt()</a></code> replacing <code>assertthat</code> calls (<a href="https://github.com/tidywf/nemo/pull/65" class="external-link">pr65</a>, <a href="https://github.com/tidywf/nemo/pull/66" class="external-link">pr66</a>)</li>
+<li>Schema scaffold helpers: <code><a href="../reference/config_prep_raw_schema.html">config_prep_raw_schema()</a></code>, <code><a href="../reference/config_prep_raw.html">config_prep_raw()</a></code>, <code><a href="../reference/config_prep_multi.html">config_prep_multi()</a></code>, <code><a href="../reference/config_prep_write.html">config_prep_write()</a></code> — bootstrap a <code>schema.yaml</code> from example raw files (<a href="https://github.com/tidywf/nemo/pull/65" class="external-link">pr65</a>, <a href="https://github.com/tidywf/nemo/pull/66" class="external-link">pr66</a>)</li>
 <li>
 <code><a href="../reference/nemo_gha_mermaid.html">nemo_gha_mermaid()</a></code>: generates a Mermaid flowchart of the full CI/CD pipeline (<a href="https://github.com/tidywf/nemo/pull/52" class="external-link">pr52</a>)</li>
 <li>
-<code><a href="../reference/nemo_uml.html">nemo_uml()</a></code>: generates a PlantUML SVG from R6 class names</li>
+<code><a href="../reference/nemo_uml.html">nemo_uml()</a></code>: generates a PlantUML SVG from R6 class names (<a href="https://github.com/tidywf/nemo/pull/48" class="external-link">pr48</a>, <a href="https://github.com/tidywf/nemo/pull/51" class="external-link">pr51</a>)</li>
 <li>
-<code><a href="../reference/nemo_schema_reactable.html">nemo_schema_reactable()</a></code> / <code><a href="../reference/nemo_schemavis_data.html">nemo_schemavis_data()</a></code>: interactive schema explorer</li>
-<li>New file types: <code>tsv-nohead</code>, <code>tsv-keyvalue</code>, <code>csv</code>, <code>csv-nohead-long</code>
-</li>
+<code><a href="../reference/nemo_schema_reactable.html">nemo_schema_reactable()</a></code> / <code><a href="../reference/nemo_schemavis_data.html">nemo_schemavis_data()</a></code>: interactive schema explorer (<a href="https://github.com/tidywf/nemo/pull/48" class="external-link">pr48</a>, <a href="https://github.com/tidywf/nemo/pull/56" class="external-link">pr56</a>)</li>
+<li>New file types: <code>tsv-nohead</code>, <code>tsv-keyvalue</code>, <code>csv</code>, <code>csv-nohead-long</code> (<a href="https://github.com/tidywf/nemo/pull/48" class="external-link">pr48</a>, <a href="https://github.com/tidywf/nemo/pull/54" class="external-link">pr54</a>, <a href="https://github.com/tidywf/nemo/pull/71" class="external-link">pr71</a>)</li>
 <li>
-<code>tidy</code>: <code>--output_id</code> / <code>--ulid</code> flags for tagging outputs with a run identifier; <code>--max</code> flag on <code>list</code> subcommand</li>
+<code>tidy</code>: <code>--output_id</code> / <code>--ulid</code> flags for tagging outputs with a run identifier; <code>--max</code> flag on <code>list</code> subcommand (<a href="https://github.com/tidywf/nemo/pull/57" class="external-link">pr57</a>)</li>
 <li>Metadata exported to <code>metadata.parquet</code> per run (<a href="https://github.com/tidywf/nemo/pull/62" class="external-link">pr62</a>, <a href="https://github.com/tidywf/nemo/issues/61" class="external-link">iss61</a>)</li>
 <li>
-<code>Tool</code> and <code>Workflow</code> now both support <code>write_metadata</code> boolean</li>
+<code>Tool</code> and <code>Workflow</code> now both support <code>write_metadata</code> boolean (<a href="https://github.com/tidywf/nemo/pull/65" class="external-link">pr65</a>)</li>
 <li>
 <code>extra_ftypes()</code> subclass hook for registering pkg-specific ftype parsers (<a href="https://github.com/tidywf/nemo/pull/70" class="external-link">pr70</a>, <a href="https://github.com/tidywf/nemo/pull/71" class="external-link">pr71</a>)</li>
 <li>Add <a href="https://dvc.org/" class="external-link">DVC</a> support, mostly for child packages (<a href="https://github.com/tidywf/nemo/pull/69" class="external-link">pr69</a>)</li>
@@ -225,22 +232,22 @@ issues, and users: pr(48), iss(11), vdiff("0.1.0", "0.0.3"), user("reisingerf").
 </ul></section><section class="level3"><h3 id="performance-1">Performance<a class="anchor" aria-label="anchor" href="#performance-1"></a>
 </h3>
 <ul>
-<li>File discovery ~20× faster on large directories — benchmarked at 1.9 s =&gt; 0.1 s on 43k files x 15 patterns</li>
+<li>File discovery ~20× faster on large directories — benchmarked at 1.9 s =&gt; 0.1 s on 43k files x 15 patterns (<a href="https://github.com/tidywf/nemo/pull/65" class="external-link">pr65</a>)</li>
 </ul></section><section class="level3"><h3 id="infrastructure-1">Infrastructure<a class="anchor" aria-label="anchor" href="#infrastructure-1"></a>
 </h3>
 <ul>
-<li>CI/CD: <code>deploy.yaml</code> refactored from a 136-line monolith to reusable workflows via <code>tidywf/actions</code>; now also triggers on <code>dev</code> branch pushes</li>
+<li>CI/CD: <code>deploy.yaml</code> refactored from a 136-line monolith to reusable workflows via <code>tidywf/actions</code>; now also triggers on <code>dev</code> branch pushes (<a href="https://github.com/tidywf/nemo/pull/41" class="external-link">pr41</a>, <a href="https://github.com/tidywf/nemo/pull/42" class="external-link">pr42</a>, <a href="https://github.com/tidywf/nemo/pull/49" class="external-link">pr49</a>)</li>
 <li>
-<code>@claude</code> GHA restricted to repo owners, collaborators, and members</li>
+<code>@claude</code> GHA restricted to repo owners, collaborators, and members (<a href="https://github.com/tidywf/nemo/pull/46" class="external-link">pr46</a>)</li>
 <li>
-<code>dependabot.yml</code> added for automated GHA dependency updates</li>
-<li>conda: aarch64 lock file added; dedicated <code>bump.yaml</code> env added</li>
+<code>dependabot.yml</code> added for automated GHA dependency updates (<a href="https://github.com/tidywf/nemo/pull/48" class="external-link">pr48</a>)</li>
+<li>conda: aarch64 lock file added; dedicated <code>bump.yaml</code> env added (<a href="https://github.com/tidywf/nemo/pull/50" class="external-link">pr50</a>)</li>
 <li>Panache format vignettes (<a href="https://github.com/tidywf/nemo/pull/72" class="external-link">pr72</a>)</li>
 </ul></section></section><section class="level2"><h2 id="v0-0-3-2026-02-09">v0.0.3 (2026-02-09)<a class="anchor" aria-label="anchor" href="#v0-0-3-2026-02-09"></a>
 </h2>
 <ul>
 <li>
-<code>nemo_write</code>: use NA outpath attr for db</li>
+<code>nemo_write</code>: use NA outpath attr for db (<a href="https://github.com/tidywf/nemo/pull/31" class="external-link">pr31</a>)</li>
 </ul></section><section class="level2"><h2 id="v0-0-2-2026-02-04">v0.0.2 (2026-02-04)<a class="anchor" aria-label="anchor" href="#v0-0-2-2026-02-04"></a>
 </h2>
 <ul>
