@@ -24,16 +24,17 @@ child1 <- system.file(
 
 ## v0.2.5 (2026-12-10)
 
-- `nextflow_params`: `type` column (JSON type of the value) removed.
+- `nextflow_params`: `type` column (JSON type of the value) removed
+  (`r pr(92)`).
 - `nemo_schema_reactable()`: `pkg` can be one package per tool, so a child
-  package can show nemo's `nextflow` next to its own tools.
+  package can show nemo's `nextflow` next to its own tools (`r pr(93)`).
 
 ## v0.2.4 (2026-12-09)
 
 - New `Nextflow` tool for a pipeline's `pipeline_info/` (nf-core layout):
   `nextflow_trace`, `nextflow_summary` and `nextflow_run` from the execution
-  report, `nextflow_params` and `nextflow_versions`.
-- `jsonlite` and `xml2` added to dependencies.
+  report, `nextflow_params` and `nextflow_versions` (`r pr(91)`).
+- `jsonlite` and `xml2` added to dependencies (`r pr(91)`).
 - Vignettes: `Nextflow` added to the UML diagram and the Schema Table.
 
 ## v0.2.2 (2026-11-09)
@@ -45,29 +46,31 @@ child1 <- system.file(
 ## v0.2.1 (2026-11-09)
 
 - CLI: `--in_dir` renamed to `--input_dir`
-- CLI: `sync` subcommand renamed to `s3sync`.
+- CLI: `sync` subcommand renamed to `s3sync` (`r pr(90)`).
 - CLI: `s3sync` gets repeatable `--include` and `--exclude` globs, added after
-  the workflow's own patterns.
+  the workflow's own patterns (`r pr(90)`).
 - Rename `sync` functions and field: `cli_nemo_s3sync()`,
   `cli_s3sync_add_args()`, `cli_s3sync_parse_args()`, `wf_s3sync_patterns()`,
-  `Workflow$get_s3sync_patterns()`, `Workflow$s3sync_exclude`.
+  `Workflow$get_s3sync_patterns()`, `Workflow$s3sync_exclude` (`r pr(90)`).
 
 ## v0.2.0 (2026-10-24)
+
+Release PR: `r pr(89)`.
 
 ### New features
 
 - Fan-outs (one file split into several output tables) declare their outputs
   under a new `outputs` key in `schema.yaml` (see `table7` in
-  `inst/config/tools/tool1/schema.yaml`).
+  `inst/config/tools/tool1/schema.yaml`) (`r pr(87)`).
 - `nemoverse_wf_dispatch()` now includes `tidydragen` (see
   https://github.com/tidywf/tidydragen).
 - CLI `tidy` gains `--dbhost`/`--dbport`, and its database writes run in a
-  single transaction.
-- `list_files_dir()` follows symlinks and drops broken ones.
+  single transaction (`r pr(85)`).
+- `list_files_dir()` follows symlinks and drops broken ones (`r pr(85)`).
 - `nemo_schema_reactable()` rewritten: row details, searchable column names and
   descriptions, nicer version matrix, and its own CSS so it spans the full page
   width on any pkgdown site. `nemo_schemavis_data()` now returns one row per
-  table with nested columns.
+  table with nested columns (`r pr(86)`).
 - Schema-driven AWS S3 sync: each `schema.yaml` table can declare a `glob` of
   the files it needs, and the new `s3sync()` (exposed via `nemo.R sync`) pulls
   only those files for a workflow (`r pr(77)`-`r pr(79)`, `r pr(83)`).
@@ -77,31 +80,32 @@ child1 <- system.file(
 - New `Config` methods `get_outputs()`, `get_table_outputs()` and
   `get_output_shape()`. `get_schemas_raw()`/`get_schemas_tidy()`/
   `get_schemas_both()` include output rows and gain a `parent` column (the file
-  table of an output).
+  table of an output) (`r pr(87)`).
 - `Tool` errors on construction when a `parse_*()`/`tidy_*()` method matches no
-  schema table.
+  schema table (`r pr(87)`).
 - `read_parquet_grep()` reads the one parquet file matching a pattern (for
-  `@testexamples`).
+  `@testexamples`) (`r pr(82)`).
 
 ### Performance
 
 - `Config` memoises schema lookups (`get_schema_raw()`/`get_schema_tidy()`/
   `get_col_map()`), which `Tool` calls per file for renames and fan-out output
-  checks.
+  checks (`r pr(87)`).
 - `run()` now parses, tidies, and writes one file at a time, so memory scales
   with a single file rather than the whole run (`r pr(82)`).
 
 ### Breaking changes
 
 - Output names may not clash with table names, and duplicate output paths now
-  error instead of silently overwriting each other.
+  error instead of silently overwriting each other (`r pr(87)`).
 - `_2`/`_3` prefix numbering for repeated basenames is now ordered by path, so
-  output names no longer depend on file listing order.
+  output names no longer depend on file listing order (`r pr(85)`).
 - `Config` validates required table/column keys on construction, listing every
-  problem at once.
+  problem at once (`r pr(85)`).
 - Removed the `csv-nohead-long` ftype (`r pr(80)`).
 - `parse_file_keyvalue()` now applies the schema column types instead of
-  returning all-character columns (`r pr(84)`), and errors on duplicate keys.
+  returning all-character columns (`r pr(84)`), and errors on duplicate keys
+  (`r pr(85)`).
 - `nemo_gha_mermaid()` redesigned: now takes the `.github/workflows` dir instead
   of `actions_url`/`deploy_yaml`.
 
@@ -110,12 +114,13 @@ child1 <- system.file(
 - Output prefixes no longer collide when one recursive tidy holds repeat runs of
   a sample and a parser matches two basenames reducing to the same prefix (e.g.
   WiGiTS `redux` vs plain `duplicate_freq` files); previously one output
-  silently overwrote the other.
+  silently overwrote the other (`r pr(87)`).
 - Tools with no sample prefix no longer get a leading `_` in output names.
-- Parse/tidy errors name the tool parser and file they came from.
+- Parse/tidy errors name the tool parser and file they came from (`r pr(85)`).
 - `NEMO_LOG_LEVEL` is case-insensitive; an invalid value warns and falls back to
-  `INFO` instead of breaking package load.
-- `dvc_download_file()` verifies the md5 and re-fetches corrupted local copies.
+  `INFO` instead of breaking package load (`r pr(85)`).
+- `dvc_download_file()` verifies the md5 and re-fetches corrupted local copies
+  (`r pr(85)`).
 
 ### Infrastructure
 
@@ -124,7 +129,7 @@ child1 <- system.file(
 
 ## v0.1.0 (2026-07-28)
 
-Major refactor.
+Major refactor (`r pr(60)`, `r pr(75)`).
 
 ### Breaking changes
 
@@ -162,12 +167,13 @@ Major refactor.
 
 - `--out_dir` → `--output_dir`; `--pfix_include` → `--prefix_include`; output
   column `input_pfix` → `input_prefix`; `--prefix_include` is now opt-in (no
-  longer added by default)
+  longer added by default) (`r pr(57)`)
 
 **Other**
 
 - `nemo_metadata()`: parameter `input_dir` => `input_dirs`; return value changed
-  from a named list to a single-row tibble with list-columns
+  from a named list to a single-row tibble with list-columns (`r pr(56)`,
+  `r pr(62)`)
 - `RPostgres` dropped as a hard dependency - callers now supply `dbdrv`
   explicitly
 - `txt` ftypes renamed to `tsv` (`r pr(70)`, `r pr(71)`)
@@ -176,20 +182,22 @@ Major refactor.
 
 - New assertion module: `nemo_stop()`, `nemo_assert_scalar_chr()`,
   `nemo_assert_chr()`, `nemo_assert_not_null()`, `nemo_assert_out_fmt()`
-  replacing `assertthat` calls
+  replacing `assertthat` calls (`r pr(65)`, `r pr(66)`)
 - Schema scaffold helpers: `config_prep_raw_schema()`, `config_prep_raw()`,
   `config_prep_multi()`, `config_prep_write()` --- bootstrap a `schema.yaml`
-  from example raw files
+  from example raw files (`r pr(65)`, `r pr(66)`)
 - `nemo_gha_mermaid()`: generates a Mermaid flowchart of the full CI/CD pipeline
   (`r pr(52)`)
-- `nemo_uml()`: generates a PlantUML SVG from R6 class names
+- `nemo_uml()`: generates a PlantUML SVG from R6 class names (`r pr(48)`,
+  `r pr(51)`)
 - `nemo_schema_reactable()` / `nemo_schemavis_data()`: interactive schema
-  explorer
+  explorer (`r pr(48)`, `r pr(56)`)
 - New file types: `tsv-nohead`, `tsv-keyvalue`, `csv`, `csv-nohead-long`
+  (`r pr(48)`, `r pr(54)`, `r pr(71)`)
 - `tidy`: `--output_id` / `--ulid` flags for tagging outputs with a run
-  identifier; `--max` flag on `list` subcommand
+  identifier; `--max` flag on `list` subcommand (`r pr(57)`)
 - Metadata exported to `metadata.parquet` per run (`r pr(62)`, `r iss(61)`)
-- `Tool` and `Workflow` now both support `write_metadata` boolean
+- `Tool` and `Workflow` now both support `write_metadata` boolean (`r pr(65)`)
 - `extra_ftypes()` subclass hook for registering pkg-specific ftype parsers
   (`r pr(70)`, `r pr(71)`)
 - Add [DVC](https://dvc.org/) support, mostly for child packages (`r pr(69)`)
@@ -199,20 +207,22 @@ Major refactor.
 ### Performance
 
 - File discovery \~20× faster on large directories --- benchmarked at 1.9 s =>
-  0.1 s on 43k files x 15 patterns
+  0.1 s on 43k files x 15 patterns (`r pr(65)`)
 
 ### Infrastructure
 
 - CI/CD: `deploy.yaml` refactored from a 136-line monolith to reusable workflows
-  via `tidywf/actions`; now also triggers on `dev` branch pushes
+  via `tidywf/actions`; now also triggers on `dev` branch pushes (`r pr(41)`,
+  `r pr(42)`, `r pr(49)`)
 - `@claude` GHA restricted to repo owners, collaborators, and members
-- `dependabot.yml` added for automated GHA dependency updates
-- conda: aarch64 lock file added; dedicated `bump.yaml` env added
+  (`r pr(46)`)
+- `dependabot.yml` added for automated GHA dependency updates (`r pr(48)`)
+- conda: aarch64 lock file added; dedicated `bump.yaml` env added (`r pr(50)`)
 - Panache format vignettes (`r pr(72)`)
 
 ## v0.0.3 (2026-02-09)
 
-- `nemo_write`: use NA outpath attr for db
+- `nemo_write`: use NA outpath attr for db (`r pr(31)`)
 
 ## v0.0.2 (2026-02-04)
 
