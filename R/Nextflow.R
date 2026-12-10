@@ -59,9 +59,9 @@
 #' expect_equal(rn$task_retries, 2L)
 #' expect_false(is.na(as.POSIXct(rn$start, format = "%Y-%m-%dT%H:%M:%S", tz = "UTC")))
 #' # params: flattened, long
-#' expect_named(pr, c("input_id", "param", "value", "type"))
+#' expect_named(pr, c("input_id", "param", "value"))
 #' expect_equal(pr$value[pr$param == "max_fastq_records"], "10000000")
-#' expect_equal(pr$type[pr$param == "processes_include"], "null")
+#' expect_true(is.na(pr$value[pr$param == "processes_include"]))
 #' expect_true("genomes.GRCh38_umccr.fasta" %in% pr$param)
 #' # versions: text, not numbers
 #' expect_named(sv, c("input_id", "process", "tool", "version"))
@@ -82,7 +82,6 @@
 #' expect_equal(sv22$tool[sv22$process == "COBALT"], "cobalt_run")
 #' pr20 <- get_all("oa_rna_v2.0.0", "params")
 #' expect_equal(pr20$value[pr20$param == "processes_manual"], "false")
-#' expect_equal(pr20$type[pr20$param == "processes_manual"], "boolean")
 #' expect_equal(nrow(get_all("oa_rna_v2.0.0", "trace")), 5)
 #' # oncoanalyser >= 3.0.0: timestamped report, nf_core_*_software_mqc_versions.yml
 #' sv30 <- get_all("oa_wgts_v3.0.0", "versions")
@@ -161,7 +160,7 @@ Nextflow <- R6::R6Class(
     #' @param x (`character(1)`)\cr
     #' Path to file.
     #' @return (`tibble()`)\cr
-    #' Tibble with columns `param`, `value` and `type`.
+    #' Tibble with columns `param` and `value`.
     parse_params = function(x) {
       jsonlite::read_json(x, simplifyVector = FALSE) |>
         nf_flatten_json() |>
@@ -449,34 +448,24 @@ nf_duration_ms <- function(v) {
 #' @param prefix (`character(1)`)\cr
 #' Dotted path of `x` (for recursion).
 #' @return (`tibble()`)\cr
-#' Columns `param`, `value`, `type`. Objects recurse into dotted paths;
+#' Columns `param`, `value`. Objects recurse into dotted paths;
 #' arrays are kept whole, as JSON text.
 #' @keywords internal
 nf_flatten_json <- function(x, prefix = NULL) {
-  empty <- tibble::tibble(param = character(), value = character(), type = character())
+  empty <- tibble::tibble(param = character(), value = character())
   rows <- purrr::imap(x, \(v, k) {
     key <- if (is.null(prefix)) k else paste(prefix, k, sep = ".")
     if (is.list(v) && !is.null(names(v))) {
       return(nf_flatten_json(v, key))
     }
-    type <- if (is.null(v)) {
-      "null"
-    } else if (is.list(v)) {
-      "array"
-    } else if (is.logical(v)) {
-      "boolean"
-    } else if (is.numeric(v)) {
-      "number"
+    value <- if (is.null(v)) {
+      NA_character_
+    } else if (is.character(v)) {
+      v
     } else {
-      "string"
-    }
-    value <- switch(
-      type,
-      null = NA_character_,
-      string = v,
       as.character(jsonlite::toJSON(v, auto_unbox = TRUE, digits = NA))
-    )
-    tibble::tibble(param = key, value = value, type = type)
+    }
+    tibble::tibble(param = key, value = value)
   })
   purrr::list_rbind(c(list(empty), unname(rows)))
 }

@@ -15,7 +15,7 @@ Dotted path of \code{x} (for recursion).}
 }
 \value{
 (\code{tibble()})\cr
-Columns \code{param}, \code{value}, \code{type}. Objects recurse into dotted paths;
+Columns \code{param}, \code{value}. Objects recurse into dotted paths;
 arrays are kept whole, as JSON text.
 }
 \description{
