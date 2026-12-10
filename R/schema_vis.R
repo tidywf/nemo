@@ -332,11 +332,11 @@ schema_mono <- function() {
 #'
 #' @description
 #' Internal helper: builds the nested data frame expected by [reactable_schema()]
-#' for one or more tools from a given package, read straight from each tool's
-#' `schema.yaml` tables.
+#' for one or more tools, read straight from each tool's `schema.yaml` tables.
 #'
 #' @param tools character vector of tool names.
-#' @param pkg package name that owns the tool configs. Defaults to `"nemo"`.
+#' @param pkg package(s) that own the tool configs: one name for all `tools`, or
+#'   one per tool. Defaults to `"nemo"`.
 #' @return A tibble with one row per (tool, table) - plus one per declared
 #'   output of a fan-out table, after it - and columns `tool`, `tbl`,
 #'   `description`, `ftype`, `glob`, `parent` (file table of an output, `NA`
@@ -358,6 +358,11 @@ schema_mono <- function() {
 #' expect_match(d$description[d$tbl == "table7dp"], "(child of table7)", fixed = TRUE)
 #' expect_false(grepl("NA", d$col_names[d$tbl == "table7dp"]))
 nemo_schemavis_data <- function(tools, pkg = "nemo") {
+  if (!length(pkg) %in% c(1, length(tools))) {
+    nemo_stop(glue(
+      "'pkg' must have length 1 or one value per tool ({length(tools)}), not {length(pkg)}."
+    ))
+  }
   cols_tbl <- function(cols) {
     if (length(cols) == 0) {
       # custom-parsed fan-out file: its columns live on its outputs
@@ -380,7 +385,7 @@ nemo_schemavis_data <- function(tools, pkg = "nemo") {
     }) |>
       dplyr::bind_rows()
   }
-  get_one <- function(tool) {
+  get_one <- function(tool, pkg) {
     tabs <- Config$new(tool, pkg = pkg)$get_tables()
     # tag fan-out rows so parent and children read as a group
     with_rel <- function(desc, rel) {
@@ -416,7 +421,7 @@ nemo_schemavis_data <- function(tools, pkg = "nemo") {
     }) |>
       dplyr::bind_rows()
   }
-  purrr::map(tools, get_one) |>
+  purrr::map2(tools, rep_len(pkg, length(tools)), get_one) |>
     dplyr::bind_rows() |>
     dplyr::mutate(
       versions = purrr::map(.data$columns, \(x) {
@@ -440,13 +445,16 @@ nemo_schemavis_data <- function(tools, pkg = "nemo") {
 #' [reactable::reactable()] table with expandable per-table column details.
 #'
 #' @param tools character vector of tool names.
-#' @param pkg package name that owns the tool configs. Defaults to `"nemo"`.
+#' @param pkg package(s) that own the tool configs: one name for all `tools`, or
+#'   one per tool. Defaults to `"nemo"`.
 #' @param ... additional arguments passed to [reactable_schema()] (e.g.
 #'   `tool_colours`) and on to [reactable::reactable()].
 #' @return An htmlwidget.
 #' @examples
 #' \dontrun{
 #' nemo_schema_reactable("tool1", pkg = "nemo")
+#' # tools from different packages
+#' nemo_schema_reactable(c("purple", "nextflow"), pkg = c("tidywigits", "nemo"))
 #' }
 #' @export
 nemo_schema_reactable <- function(tools, pkg = "nemo", ...) {
