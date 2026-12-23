@@ -193,6 +193,10 @@ nemoverse_wf_dispatch <- function(wf) {
   wfs <- list(
     wigits = list(pkg = "tidywigits", wf = "Wigits", repo = "https://github.com/tidywf/tidywigits"),
     dragen = list(pkg = "tidydragen", wf = "Dragen", repo = "https://github.com/tidywf/tidydragen"),
+    sash = list(pkg = "tidygpg", wf = "Sash", repo = "https://github.com/tidywf/tidygpg"),
+    umccrise = list(pkg = "tidygpg", wf = "Umccrise", repo = "https://github.com/tidywf/tidygpg"),
+    pcgr = list(pkg = "tidypcgr", wf = "Pcgr", repo = "https://github.com/tidywf/tidypcgr"),
+    interop = list(pkg = "tidygpg", wf = "Interop", repo = "https://github.com/tidywf/tidygpg"),
     workflow1 = list(pkg = "nemo", wf = "Workflow1", repo = "https://github.com/tidywf/nemo")
   )
   all_wfs <- names(wfs)
